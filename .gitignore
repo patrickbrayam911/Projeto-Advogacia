@@ -1,0 +1,32 @@
+# Dependências e build
+node_modules/
+dist/
+.vite/
+coverage/
+
+# Relatórios e artefatos de testes
+test-results/
+playwright-report/
+playwright/.cache/
+
+# Variáveis locais e credenciais
+.env
+.env.*
+!.env.example
+*.local
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Editor e sistema operacional
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*~
+
+# Imagem de referência, não utilizada pelo site
+/Advogacia.jpeg
