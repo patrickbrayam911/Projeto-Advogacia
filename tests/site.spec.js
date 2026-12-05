@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
 
 for (const width of [360, 390, 768, 1440]) {
   test(`layout e revelação em ${width}px`, async ({ page }) => {
@@ -73,4 +74,67 @@ test('card de área preenche o assunto no formulário', async ({ page }) => {
   await expect(page).toHaveURL(/#contato$/);
   await expect(page.getByLabel('Sobre qual assunto')).toHaveValue('Família e Sucessões');
   await expect(page.getByLabel('Como podemos chamar você?')).toBeFocused();
+});
+
+for (const width of [390, 1440]) {
+  test(`acessibilidade automática (axe) em ${width}px`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    const { violations } = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
+      .analyze();
+    expect(violations.map(v => `${v.id}: ${v.nodes.map(n => n.target.join(' ')).join(', ')}`)).toEqual([]);
+  });
+}
+
+test('link de pular leva ao conteúdo principal', async ({ page }) => {
+  await page.goto('/');
+  await page.keyboard.press('Tab');
+  const skip = page.getByRole('link', { name: 'Pular para o conteúdo' });
+  await expect(skip).toBeFocused();
+  await expect(skip).toBeInViewport();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('main')).toBeFocused();
+});
+
+test('menu móvel devolve o foco, oferece contato e fecha ao alargar a tela', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const toggle = page.locator('.menu-toggle');
+  await toggle.click();
+  await page.getByRole('navigation').getByRole('link', { name: 'Vamos conversar' }).focus();
+  await page.keyboard.press('Escape');
+  await expect(toggle).toBeFocused();
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await page.setViewportSize({ width: 1024, height: 844 });
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.getByRole('navigation').getByRole('link', { name: 'Vamos conversar' })).toBeHidden();
+});
+
+test('símbolos decorativos ficam fora dos nomes acessíveis', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('button', { name: 'Continuar no WhatsApp', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Converse com nossa equipe', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'CONHEÇA O ESCRITÓRIO', exact: true })).toBeVisible();
+});
+
+test('"Outro assunto" gera uma mensagem natural', async ({ page }) => {
+  await page.addInitScript(() => { window.__opened = []; window.open = url => { window.__opened.push(url); return {}; }; });
+  await page.goto('/');
+  await page.getByLabel('Como podemos chamar você?').fill('Ana');
+  await page.getByLabel('Sobre qual assunto').selectOption('Outro assunto');
+  await page.getByRole('button', { name: 'Continuar no WhatsApp' }).click();
+  const [url] = await page.evaluate(() => window.__opened);
+  expect(new URL(url).searchParams.get('text')).toBe('Olá! Meu nome é Ana. Gostaria de uma orientação jurídica.');
+});
+
+test.describe('sem JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+  test('formulário não envia dados e oferece link direto', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByRole('button', { name: 'Continuar no WhatsApp' })).toBeDisabled();
+    await expect(page.getByRole('link', { name: 'abrir uma conversa no WhatsApp' })).toHaveAttribute('href', /^https:\/\/wa\.me\/\d+$/);
+  });
 });

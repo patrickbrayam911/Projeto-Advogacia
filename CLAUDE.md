@@ -26,7 +26,7 @@ This is a single-page landing site for **Vértice Advocacia**, a fictional law o
 
 ## Tests
 
-`tests/site.spec.js` checks layout at 360/390/768/1440px (no horizontal overflow, every `#hash` link resolves, no page errors), the mobile menu, the FAQ, the WhatsApp hand-off (with `window.open` stubbed) plus its blocked-popup fallback, and reduced motion. Tests select by Portuguese visible text and labels, so copy changes usually require test updates.
+`tests/site.spec.js` checks layout at 360/390/768/1440px (no horizontal overflow, every `#hash` link resolves, no page errors), the mobile menu, the FAQ, the WhatsApp hand-off (with `window.open` stubbed) plus its blocked-popup fallback, reduced motion, an axe scan (`@axe-core/playwright`, WCAG 2.2 AA + best practices) at 390/1440px, the skip link, menu focus return, and the no-JS state (submit button ships `disabled` and `script.js` enables it). Tests select by Portuguese visible text and labels, so copy changes usually require test updates.
 
 ## Product constraints
 

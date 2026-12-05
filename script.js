@@ -55,6 +55,8 @@ document.querySelectorAll('.practice-card[data-area]').forEach(card => {
 const status = document.querySelector('#form-status');
 const fallback = document.querySelector('#whatsapp-fallback');
 const fallbackLink = fallback.querySelector('a');
+// The submit button ships disabled so a form sent before this script runs can't leak name and message into the URL.
+form.querySelector('button[type="submit"]').disabled = false;
 form.addEventListener('submit', event => {
   event.preventDefault();
   const data = new FormData(form);
@@ -65,7 +67,9 @@ form.addEventListener('submit', event => {
     return;
   }
   const details = data.get('message').trim();
-  const text = `Olá! Meu nome é ${name}. Gostaria de orientação sobre ${data.get('area')}.${details ? `\n\n${details}` : ''}`;
+  const area = data.get('area');
+  const subject = area === 'outro' ? 'Gostaria de uma orientação jurídica.' : `Gostaria de orientação sobre ${area}.`;
+  const text = `Olá! Meu nome é ${name}. ${subject}${details ? `\n\n${details}` : ''}`;
   const url = `https://wa.me/${form.dataset.whatsapp}?text=${encodeURIComponent(text)}`;
   fallbackLink.href = url;
   const opened = window.open(url, '_blank');
