@@ -23,7 +23,35 @@ document.addEventListener('keydown', event => {
 window.matchMedia('(min-width: 701px)').addEventListener('change', closeMenu);
 document.querySelector('#year').textContent = new Date().getFullYear();
 
+// Entrance reveal for the hero art and the office visual: CSS does the motion, this only adds the class.
+const revealables = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    }
+  }, { threshold: 0.15 });
+  revealables.forEach(element => observer.observe(element));
+} else {
+  revealables.forEach(element => element.classList.add('is-visible'));
+}
+
 const form = document.querySelector('#contact-form');
+const areaSelect = document.querySelector('#area');
+
+// A practice card carries its subject into the form, so the visitor doesn't pick it twice.
+document.querySelectorAll('.practice-card[data-area]').forEach(card => {
+  card.addEventListener('click', event => {
+    event.preventDefault();
+    areaSelect.value = card.dataset.area;
+    history.pushState(null, '', '#contato');
+    document.querySelector('#contato').scrollIntoView();
+    document.querySelector('#name').focus({ preventScroll: true });
+  });
+});
 const status = document.querySelector('#form-status');
 const fallback = document.querySelector('#whatsapp-fallback');
 const fallbackLink = fallback.querySelector('a');

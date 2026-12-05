@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 for (const width of [360, 390, 768, 1440]) {
-  test(`layout e React Bits em ${width}px`, async ({ page }) => {
+  test(`layout e revelação em ${width}px`, async ({ page }) => {
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.setViewportSize({ width, height: 900 });
@@ -65,4 +65,12 @@ test('movimento reduzido preserva conteúdo', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.hero-art')).toBeVisible();
   await expect(page.locator('.hero-art')).toHaveCSS('opacity', '1');
+});
+
+test('card de área preenche o assunto no formulário', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('.practice-card', { hasText: 'Família e Sucessões' }).click();
+  await expect(page).toHaveURL(/#contato$/);
+  await expect(page.getByLabel('Sobre qual assunto')).toHaveValue('Família e Sucessões');
+  await expect(page.getByLabel('Como podemos chamar você?')).toBeFocused();
 });

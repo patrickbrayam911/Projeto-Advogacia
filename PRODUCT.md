@@ -31,7 +31,7 @@ Within the fiction: a close, strategic, human advocacy. The visitor is heard fir
 
 ## Capabilities and Constraints
 
-- Stack: Vite, React 19 (React Bits `FadeContent`, license in `react-bits.LICENSE`), GSAP, plain CSS. Playwright tests in `tests/site.spec.js`.
+- Stack: Vite, static HTML, plain CSS and vanilla JS (no runtime framework). Playwright tests in `tests/site.spec.js`.
 - Practice areas shown: Direito Civil, Família e Sucessões, Direito Empresarial.
 - Language: Brazilian Portuguese (`pt-BR`).
 - Brazilian legal-advertising sobriety (OAB rules), inferred from the existing copy and still to be confirmed: no promises of results, no aggressive solicitation, no mercantilist language. The FAQ explicitly states results cannot be guaranteed.

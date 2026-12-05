@@ -5,6 +5,8 @@ colors:
   scale-bronze: "#baa16d"
   scale-bronze-lit: "#d0b780"
   bronze-text: "#c8b488"
+  bronze-pale: "#d6c69f"
+  bronze-dim: "#a39169"
   dark-stone: "#111310"
   stone-raised: "#1a1d16"
   stone-card-top: "#1d2019"
@@ -12,8 +14,9 @@ colors:
   stone-frame: "#20221b"
   warm-ivory: "#eeeae0"
   ivory-soft: "#d2d0c2"
+  ivory-dim: "#c1c0b4"
   sage-muted: "#9c9e93"
-  sage-dim: "#818575"
+  sage-dim: "#8d9182"
   ink-on-bronze: "#161912"
   hairline: "#ffffff15"
 typography:
@@ -152,9 +155,13 @@ A single-accent palette: dark green-black stones layered by a few lightness step
 - **Stone Card** (top to bottom gradient at 145°): practice cards, a barely perceptible slab.
 - **Stone Frame**: the frame behind the colonnade photograph in "O escritório".
 - **Warm Ivory**: headlines and primary text. Never pure white.
-- **Ivory Soft**: form labels.
+- **Ivory Soft**: form labels and the pull quote.
+- **Ivory Dim**: navigation links and the values strip.
 - **Sage Muted**: body paragraphs, descriptions, secondary copy.
-- **Sage Dim**: placeholders, footer fine print, card index numbers.
+- **Sage Dim**: placeholders, footer fine print, card index numbers (≥4.5:1 on cards).
+- **Bronze Pale / Bronze Dim**: the header contact link and wordmark caption (pale), and the vertical hero caption (dim).
+
+Every color above is a `:root` custom property in `styles.css`. Only glow, veil and wash effect values stay literal.
 - **Hairline**: every divider and resting border (white at ~8% alpha).
 
 ### Named Rules
