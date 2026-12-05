@@ -4,15 +4,21 @@ import AxeBuilder from '@axe-core/playwright';
 for (const width of [360, 390, 768, 1440]) {
   test(`layout e revelação em ${width}px`, async ({ page }) => {
     const errors = [];
-    page.on('pageerror', error => errors.push(error.message));
+    page.on('pageerror', (error) => errors.push(error.message));
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
     await expect(page.locator('h1')).toContainText('Seus direitos.');
     await expect(page.locator('.hero-art')).toHaveCSS('visibility', 'visible');
     await expect(page.locator('.justice')).toBeVisible();
-    await expect.poll(() => page.locator('.hero-art').evaluate(el => Number(getComputedStyle(el).opacity))).toBe(1);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    for (const href of await page.locator('a[href^="#"]').evaluateAll(links => links.map(link => link.hash))) {
+    await expect
+      .poll(() => page.locator('.hero-art').evaluate((el) => Number(getComputedStyle(el).opacity)))
+      .toBe(1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
+    for (const href of await page
+      .locator('a[href^="#"]')
+      .evaluateAll((links) => links.map((link) => link.hash))) {
       expect(await page.locator(href).count()).toBe(1);
     }
     expect(errors).toEqual([]);
@@ -34,7 +40,13 @@ test('menu móvel, navegação e Escape', async ({ page }) => {
 });
 
 test('FAQ e formulário abrem o WhatsApp com mensagem pronta', async ({ page }) => {
-  await page.addInitScript(() => { window.__opened = []; window.open = url => { window.__opened.push(url); return {}; }; });
+  await page.addInitScript(() => {
+    window.__opened = [];
+    window.open = (url) => {
+      window.__opened.push(url);
+      return {};
+    };
+  });
   await page.goto('/');
   await page.getByText('Como funciona o primeiro atendimento?').click();
   await expect(page.getByText('A conversa inicial permite', { exact: false })).toBeVisible();
@@ -46,11 +58,15 @@ test('FAQ e formulário abrem o WhatsApp com mensagem pronta', async ({ page }) 
   const [url] = await page.evaluate(() => window.__opened);
   expect(url).toMatch(/^https:\/\/wa\.me\/\d+\?text=/);
   const text = decodeURIComponent(new URL(url).searchParams.get('text'));
-  expect(text).toBe('Olá! Meu nome é Maria Teste. Gostaria de orientação sobre Direito Civil.\n\nPreciso revisar um contrato.');
+  expect(text).toBe(
+    'Olá! Meu nome é Maria Teste. Gostaria de orientação sobre Direito Civil.\n\nPreciso revisar um contrato.',
+  );
 });
 
 test('pop-up bloqueado mostra link para o WhatsApp', async ({ page }) => {
-  await page.addInitScript(() => { window.open = () => null; });
+  await page.addInitScript(() => {
+    window.open = () => null;
+  });
   await page.goto('/');
   await page.getByLabel('Como podemos chamar você?').fill('Ana');
   await page.getByLabel('Sobre qual assunto').selectOption('Outro assunto');
@@ -58,7 +74,10 @@ test('pop-up bloqueado mostra link para o WhatsApp', async ({ page }) => {
   await expect(page.getByRole('status')).toContainText('Não foi possível abrir o WhatsApp');
   const link = page.getByRole('link', { name: 'Abrir conversa no WhatsApp' });
   await expect(link).toBeVisible();
-  await expect(link).toHaveAttribute('href', /wa\.me\/\d+\?text=Ol%C3%A1!%20Meu%20nome%20%C3%A9%20Ana/);
+  await expect(link).toHaveAttribute(
+    'href',
+    /wa\.me\/\d+\?text=Ol%C3%A1!%20Meu%20nome%20%C3%A9%20Ana/,
+  );
 });
 
 test('movimento reduzido preserva conteúdo', async ({ page }) => {
@@ -84,7 +103,9 @@ for (const width of [390, 1440]) {
     const { violations } = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
       .analyze();
-    expect(violations.map(v => `${v.id}: ${v.nodes.map(n => n.target.join(' ')).join(', ')}`)).toEqual([]);
+    expect(
+      violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`),
+    ).toEqual([]);
   });
 }
 
@@ -110,24 +131,38 @@ test('menu móvel devolve o foco, oferece contato e fecha ao alargar a tela', as
   await expect(toggle).toHaveAttribute('aria-expanded', 'true');
   await page.setViewportSize({ width: 1024, height: 844 });
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
-  await expect(page.getByRole('navigation').getByRole('link', { name: 'Vamos conversar' })).toBeHidden();
+  await expect(
+    page.getByRole('navigation').getByRole('link', { name: 'Vamos conversar' }),
+  ).toBeHidden();
 });
 
 test('símbolos decorativos ficam fora dos nomes acessíveis', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('button', { name: 'Continuar no WhatsApp', exact: true })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Converse com nossa equipe', exact: true })).toBeVisible();
+  await expect(
+    page.getByRole('button', { name: 'Continuar no WhatsApp', exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole('link', { name: 'Converse com nossa equipe', exact: true }),
+  ).toBeVisible();
   await expect(page.getByRole('link', { name: 'CONHEÇA O ESCRITÓRIO', exact: true })).toBeVisible();
 });
 
 test('"Outro assunto" gera uma mensagem natural', async ({ page }) => {
-  await page.addInitScript(() => { window.__opened = []; window.open = url => { window.__opened.push(url); return {}; }; });
+  await page.addInitScript(() => {
+    window.__opened = [];
+    window.open = (url) => {
+      window.__opened.push(url);
+      return {};
+    };
+  });
   await page.goto('/');
   await page.getByLabel('Como podemos chamar você?').fill('Ana');
   await page.getByLabel('Sobre qual assunto').selectOption('Outro assunto');
   await page.getByRole('button', { name: 'Continuar no WhatsApp' }).click();
   const [url] = await page.evaluate(() => window.__opened);
-  expect(new URL(url).searchParams.get('text')).toBe('Olá! Meu nome é Ana. Gostaria de uma orientação jurídica.');
+  expect(new URL(url).searchParams.get('text')).toBe(
+    'Olá! Meu nome é Ana. Gostaria de uma orientação jurídica.',
+  );
 });
 
 test.describe('sem JavaScript', () => {
@@ -135,6 +170,8 @@ test.describe('sem JavaScript', () => {
   test('formulário não envia dados e oferece link direto', async ({ page }) => {
     await page.goto('/');
     await expect(page.getByRole('button', { name: 'Continuar no WhatsApp' })).toBeDisabled();
-    await expect(page.getByRole('link', { name: 'abrir uma conversa no WhatsApp' })).toHaveAttribute('href', /^https:\/\/wa\.me\/\d+$/);
+    await expect(
+      page.getByRole('link', { name: 'abrir uma conversa no WhatsApp' }),
+    ).toHaveAttribute('href', /^https:\/\/wa\.me\/\d+$/);
   });
 });

@@ -11,10 +11,10 @@ menuButton.addEventListener('click', () => {
   menuButton.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
   navigation.classList.toggle('is-open', open);
 });
-navigation.addEventListener('click', event => {
+navigation.addEventListener('click', (event) => {
   if (event.target.closest('a')) closeMenu();
 });
-document.addEventListener('keydown', event => {
+document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
     closeMenu();
     menuButton.focus();
@@ -26,25 +26,28 @@ document.querySelector('#year').textContent = new Date().getFullYear();
 // Entrance reveal for the hero art and the office visual: CSS does the motion, this only adds the class.
 const revealables = document.querySelectorAll('.reveal');
 if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
       }
-    }
-  }, { threshold: 0.15 });
-  revealables.forEach(element => observer.observe(element));
+    },
+    { threshold: 0.15 },
+  );
+  revealables.forEach((element) => observer.observe(element));
 } else {
-  revealables.forEach(element => element.classList.add('is-visible'));
+  revealables.forEach((element) => element.classList.add('is-visible'));
 }
 
 const form = document.querySelector('#contact-form');
 const areaSelect = document.querySelector('#area');
 
 // A practice card carries its subject into the form, so the visitor doesn't pick it twice.
-document.querySelectorAll('.practice-card[data-area]').forEach(card => {
-  card.addEventListener('click', event => {
+document.querySelectorAll('.practice-card[data-area]').forEach((card) => {
+  card.addEventListener('click', (event) => {
     event.preventDefault();
     areaSelect.value = card.dataset.area;
     history.pushState(null, '', '#contato');
@@ -57,7 +60,7 @@ const fallback = document.querySelector('#whatsapp-fallback');
 const fallbackLink = fallback.querySelector('a');
 // The submit button ships disabled so a form sent before this script runs can't leak name and message into the URL.
 form.querySelector('button[type="submit"]').disabled = false;
-form.addEventListener('submit', event => {
+form.addEventListener('submit', (event) => {
   event.preventDefault();
   const data = new FormData(form);
   const name = data.get('name').trim();
@@ -68,7 +71,10 @@ form.addEventListener('submit', event => {
   }
   const details = data.get('message').trim();
   const area = data.get('area');
-  const subject = area === 'outro' ? 'Gostaria de uma orientação jurídica.' : `Gostaria de orientação sobre ${area}.`;
+  const subject =
+    area === 'outro'
+      ? 'Gostaria de uma orientação jurídica.'
+      : `Gostaria de orientação sobre ${area}.`;
   const text = `Olá! Meu nome é ${name}. ${subject}${details ? `\n\n${details}` : ''}`;
   const url = `https://wa.me/${form.dataset.whatsapp}?text=${encodeURIComponent(text)}`;
   fallbackLink.href = url;
@@ -76,10 +82,12 @@ form.addEventListener('submit', event => {
   if (opened) {
     opened.opener = null;
     fallback.hidden = true;
-    status.textContent = 'Abrimos o WhatsApp com a sua mensagem pronta. Revise e envie para falar com o escritório.';
+    status.textContent =
+      'Abrimos o WhatsApp com a sua mensagem pronta. Revise e envie para falar com o escritório.';
   } else {
     fallback.hidden = false;
-    status.textContent = 'Não foi possível abrir o WhatsApp automaticamente. Use o link abaixo para continuar.';
+    status.textContent =
+      'Não foi possível abrir o WhatsApp automaticamente. Use o link abaixo para continuar.';
     fallbackLink.focus();
   }
 });

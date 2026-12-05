@@ -1,0 +1,10 @@
+dist/
+node_modules/
+public/
+design/
+.claude/
+.impeccable/
+test-results/
+playwright-report/
+package-lock.json
+*.md

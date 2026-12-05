@@ -1,62 +1,561 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#111310">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="pt_BR">
-  <meta property="og:title" content="Vértice | Advocacia & Consultoria">
-  <meta property="og:description" content="Orientação jurídica com clareza, estratégia e atenção a cada detalhe.">
-  <!-- Ao publicar, troque por uma URL absoluta (https://dominio/images/og-vertice.jpg): o WhatsApp exige. -->
-  <meta property="og:image" content="/images/og-vertice.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="description" content="Vértice Advocacia. Orientação jurídica com clareza, estratégia e atenção a cada detalhe.">
-  <title>Vértice | Advocacia & Consultoria</title>
-  <link rel="preload" href="/fonts/cormorant-garamond-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/cormorant-garamond-400-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css">
-  <script>document.documentElement.classList.add('js')</script>
-  <script type="module" src="/script.js"></script>
-</head>
-<body>
-  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-  <header class="header">
-    <a class="brand" href="#inicio"><span class="brand-symbol" aria-hidden="true">V<span></span></span><span>VÉRTICE <small>ADVOCACIA & CONSULTORIA</small></span></a>
-    <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navigation"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <nav id="navigation" aria-label="Navegação principal"><a href="#escritorio">O escritório</a><a href="#atuacao">Áreas de atuação</a><a href="#diferenciais">Nossa essência</a><a class="nav-contact" href="#contato">Vamos conversar</a></nav>
-    <a class="header-contact" href="#contato">Vamos conversar <span aria-hidden="true">↗</span></a>
-  </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111310" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Vértice | Advocacia & Consultoria" />
+    <meta
+      property="og:description"
+      content="Orientação jurídica com clareza, estratégia e atenção a cada detalhe."
+    />
+    <!-- Ao publicar, troque por uma URL absoluta (https://dominio/images/og-vertice.jpg): o WhatsApp exige. -->
+    <meta property="og:image" content="/images/og-vertice.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="description"
+      content="Vértice Advocacia. Orientação jurídica com clareza, estratégia e atenção a cada detalhe."
+    />
+    <title>Vértice | Advocacia & Consultoria</title>
+    <link
+      rel="preload"
+      href="/fonts/cormorant-garamond-400-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/cormorant-garamond-400-italic-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+    <script type="module" src="/script.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <header class="header">
+      <a class="brand" href="#inicio">
+        <span class="brand-symbol" aria-hidden="true">
+          V
+          <span></span>
+        </span>
+        <span>
+          VÉRTICE
+          <small>ADVOCACIA & CONSULTORIA</small>
+        </span>
+      </a>
+      <button
+        class="menu-toggle"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+        aria-controls="navigation"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+      <nav id="navigation" aria-label="Navegação principal">
+        <a href="#escritorio">O escritório</a>
+        <a href="#atuacao">Áreas de atuação</a>
+        <a href="#diferenciais">Nossa essência</a>
+        <a class="nav-contact" href="#contato">Vamos conversar</a>
+      </nav>
+      <a class="header-contact" href="#contato">
+        Vamos conversar
+        <span aria-hidden="true">↗</span>
+      </a>
+    </header>
 
-  <main id="conteudo" tabindex="-1">
-    <section class="hero" id="inicio">
-      <div class="hero-text"><h1>Seus direitos.<br>Nossa dedicação.<br><em>Um novo caminho.</em></h1><p class="hero-description">Segurança para decidir. Tranquilidade para seguir. Uma advocacia próxima, estratégica e comprometida com a sua história.</p><a class="button" href="#contato">Converse com nossa equipe <span aria-hidden="true">↗</span></a><div class="hero-caption"><span class="tiny-shield" aria-hidden="true">◇</span> Escuta atenta. Orientação clara. Atuação responsável.</div></div>
-      <div class="hero-art reveal" aria-hidden="true">
-        <div class="art-halo"></div><div class="art-line"></div><span class="art-vertical">JUSTIÇA · ÉTICA · COMPROMISSO</span>
-        <svg class="justice" viewBox="0 0 600 680" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gold" x1="160" y1="100" x2="440" y2="620" gradientUnits="userSpaceOnUse"><stop stop-color="#e8d4a2"/><stop offset=".3" stop-color="#a68a52"/><stop offset=".55" stop-color="#e2cb94"/><stop offset=".8" stop-color="#74603a"/><stop offset="1" stop-color="#c0a66e"/></linearGradient><linearGradient id="stone" x1="240" x2="380"><stop stop-color="#252823"/><stop offset=".5" stop-color="#55564b"/><stop offset="1" stop-color="#1e211c"/></linearGradient><filter id="shadow"><feDropShadow dx="10" dy="20" stdDeviation="14" flood-opacity=".6"/></filter></defs><g filter="url(#shadow)"><path d="M230 607H390L414 630H206L230 607Z" fill="url(#stone)"/><path d="M247 574H372V607H247V574Z" fill="url(#stone)"/><path d="M281 272H328L339 574H268L281 272Z" fill="url(#gold)"/><path d="M296 279H307L312 574H286L296 279Z" fill="#d0b77d" opacity=".4"/><path d="M277 279H334V292H277Z" fill="url(#gold)"/><path d="M299 153H311V275H299Z" fill="url(#gold)"/><circle cx="305" cy="147" r="13" fill="url(#gold)"/><path d="M124 233L305 184L486 233L482 244L305 210L129 244L124 233Z" fill="url(#gold)"/><path d="M148 238L96 380M148 238L202 380M463 238L411 380M463 238L517 380" stroke="url(#gold)" stroke-width="3"/><path d="M87 378H211C204 417 175 429 149 429C122 429 95 417 87 378Z" fill="url(#gold)"/><path d="M403 378H526C519 417 491 429 465 429C437 429 411 417 403 378Z" fill="url(#gold)"/><path d="M91 379H208M407 379H522" stroke="#f1dbab" stroke-width="4"/><path d="M264 564H345V577H264Z" fill="url(#gold)"/><circle cx="305" cy="199" r="20" fill="url(#gold)"/><circle cx="305" cy="199" r="10" stroke="#695537" stroke-width="2"/></g><path d="M184 647H439" stroke="#9d8552" stroke-opacity=".3"/></svg>
-        <div class="art-label"><p>O equilíbrio começa<br>com a orientação certa.</p></div>
+    <main id="conteudo" tabindex="-1">
+      <section class="hero" id="inicio">
+        <div class="hero-text">
+          <h1>
+            Seus direitos.
+            <br />
+            Nossa dedicação.
+            <br />
+            <em>Um novo caminho.</em>
+          </h1>
+          <p class="hero-description">
+            Segurança para decidir. Tranquilidade para seguir. Uma advocacia próxima, estratégica e
+            comprometida com a sua história.
+          </p>
+          <a class="button" href="#contato">
+            Converse com nossa equipe
+            <span aria-hidden="true">↗</span>
+          </a>
+          <div class="hero-caption">
+            <span class="tiny-shield" aria-hidden="true">◇</span>
+            Escuta atenta. Orientação clara. Atuação responsável.
+          </div>
+        </div>
+        <div class="hero-art reveal" aria-hidden="true">
+          <div class="art-halo"></div>
+          <div class="art-line"></div>
+          <span class="art-vertical">JUSTIÇA · ÉTICA · COMPROMISSO</span>
+          <svg class="justice" viewBox="0 0 600 680" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient
+                id="gold"
+                x1="160"
+                y1="100"
+                x2="440"
+                y2="620"
+                gradientUnits="userSpaceOnUse"
+              >
+                <stop stop-color="#e8d4a2" />
+                <stop offset=".3" stop-color="#a68a52" />
+                <stop offset=".55" stop-color="#e2cb94" />
+                <stop offset=".8" stop-color="#74603a" />
+                <stop offset="1" stop-color="#c0a66e" />
+              </linearGradient>
+              <linearGradient id="stone" x1="240" x2="380">
+                <stop stop-color="#252823" />
+                <stop offset=".5" stop-color="#55564b" />
+                <stop offset="1" stop-color="#1e211c" />
+              </linearGradient>
+              <filter id="shadow">
+                <feDropShadow dx="10" dy="20" stdDeviation="14" flood-opacity=".6" />
+              </filter>
+            </defs>
+            <g filter="url(#shadow)">
+              <path d="M230 607H390L414 630H206L230 607Z" fill="url(#stone)" />
+              <path d="M247 574H372V607H247V574Z" fill="url(#stone)" />
+              <path d="M281 272H328L339 574H268L281 272Z" fill="url(#gold)" />
+              <path d="M296 279H307L312 574H286L296 279Z" fill="#d0b77d" opacity=".4" />
+              <path d="M277 279H334V292H277Z" fill="url(#gold)" />
+              <path d="M299 153H311V275H299Z" fill="url(#gold)" />
+              <circle cx="305" cy="147" r="13" fill="url(#gold)" />
+              <path
+                d="M124 233L305 184L486 233L482 244L305 210L129 244L124 233Z"
+                fill="url(#gold)"
+              />
+              <path
+                d="M148 238L96 380M148 238L202 380M463 238L411 380M463 238L517 380"
+                stroke="url(#gold)"
+                stroke-width="3"
+              />
+              <path
+                d="M87 378H211C204 417 175 429 149 429C122 429 95 417 87 378Z"
+                fill="url(#gold)"
+              />
+              <path
+                d="M403 378H526C519 417 491 429 465 429C437 429 411 417 403 378Z"
+                fill="url(#gold)"
+              />
+              <path d="M91 379H208M407 379H522" stroke="#f1dbab" stroke-width="4" />
+              <path d="M264 564H345V577H264Z" fill="url(#gold)" />
+              <circle cx="305" cy="199" r="20" fill="url(#gold)" />
+              <circle cx="305" cy="199" r="10" stroke="#695537" stroke-width="2" />
+            </g>
+            <path d="M184 647H439" stroke="#9d8552" stroke-opacity=".3" />
+          </svg>
+          <div class="art-label">
+            <p>
+              O equilíbrio começa
+              <br />
+              com a orientação certa.
+            </p>
+          </div>
+        </div>
+        <a class="scroll-link" href="#escritorio">
+          <span aria-hidden="true">↓</span>
+          CONHEÇA O ESCRITÓRIO
+        </a>
+        <span class="hero-number">VÉRTICE · DIREITO COM PROPÓSITO</span>
+      </section>
+
+      <div class="values-strip">
+        <span>Rigor técnico</span>
+        <i aria-hidden="true">✦</i>
+        <span>Relações de confiança</span>
+        <i aria-hidden="true">✦</i>
+        <span>Visão estratégica</span>
+        <i aria-hidden="true">✦</i>
+        <span>Atendimento humano</span>
       </div>
-      <a class="scroll-link" href="#escritorio"><span aria-hidden="true">↓</span> CONHEÇA O ESCRITÓRIO</a><span class="hero-number">VÉRTICE · DIREITO COM PROPÓSITO</span>
-    </section>
 
-    <div class="values-strip"><span>Rigor técnico</span><i aria-hidden="true">✦</i><span>Relações de confiança</span><i aria-hidden="true">✦</i><span>Visão estratégica</span><i aria-hidden="true">✦</i><span>Atendimento humano</span></div>
+      <section class="about section" id="escritorio">
+        <div class="about-visual reveal">
+          <img
+            class="about-photo"
+            src="/images/escritorio-colunas.webp"
+            alt="Colunata clássica de pedra na luz baixa do entardecer"
+            width="1024"
+            height="1024"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="visual-signature">
+            Vértice.
+            <small>DIREITO COM PROPÓSITO</small>
+          </div>
+          <div class="visual-tag">
+            TRADIÇÃO NA ESSÊNCIA.
+            <br />
+            CONTEMPORÂNEA NA ATUAÇÃO.
+          </div>
+        </div>
+        <div class="about-text">
+          <h2>
+            Mais que processos.
+            <br />
+            <em>Pessoas e histórias.</em>
+          </h2>
+          <p>
+            Por trás de cada questão jurídica, existe algo que merece cuidado: sua família, seu
+            patrimônio, seu trabalho ou o futuro do seu negócio.
+          </p>
+          <p>
+            É com esse olhar que atuamos. Unimos conhecimento jurídico e uma escuta verdadeiramente
+            atenta para compreender o seu momento e construir uma estratégia adequada à sua
+            realidade.
+          </p>
+          <div class="about-note">
+            <span aria-hidden="true">“</span>
+            <p>
+              A confiança se constrói com presença,
+              <br />
+              transparência e compromisso.
+            </p>
+          </div>
+          <a class="text-link" href="#diferenciais">
+            Conheça nossa forma de atuar
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
 
-    <section class="about section" id="escritorio"><div class="about-visual reveal"><img class="about-photo" src="/images/escritorio-colunas.webp" alt="Colunata clássica de pedra na luz baixa do entardecer" width="1024" height="1024" loading="lazy" decoding="async"><div class="visual-signature">Vértice.<small>DIREITO COM PROPÓSITO</small></div><div class="visual-tag">TRADIÇÃO NA ESSÊNCIA.<br>CONTEMPORÂNEA NA ATUAÇÃO.</div></div><div class="about-text"><h2>Mais que processos.<br><em>Pessoas e histórias.</em></h2><p>Por trás de cada questão jurídica, existe algo que merece cuidado: sua família, seu patrimônio, seu trabalho ou o futuro do seu negócio.</p><p>É com esse olhar que atuamos. Unimos conhecimento jurídico e uma escuta verdadeiramente atenta para compreender o seu momento e construir uma estratégia adequada à sua realidade.</p><div class="about-note"><span aria-hidden="true">“</span><p>A confiança se constrói com presença,<br>transparência e compromisso.</p></div><a class="text-link" href="#diferenciais">Conheça nossa forma de atuar <span aria-hidden="true">↗</span></a></div></section>
+      <section class="practice section" id="atuacao">
+        <div class="section-heading">
+          <div>
+            <h2>
+              Conhecimento que protege.
+              <br />
+              <em>Estratégia que direciona.</em>
+            </h2>
+          </div>
+          <p>Um olhar especializado para cada desafio. Conheça nossas frentes de atuação.</p>
+        </div>
+        <div class="practice-grid">
+          <a class="practice-card" href="#contato" data-area="Direito Civil">
+            <img
+              class="card-photo"
+              src="/images/area-civil.webp"
+              alt=""
+              width="768"
+              height="512"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="card-head">
+              <span class="card-icon">
+                <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+                  <path d="M16 5.5V27M10 27h12M5.5 9.5 16 7.5l10.5 2" />
+                  <circle cx="16" cy="5" r="1" />
+                  <path
+                    d="M6.5 9.5 3.5 18.5M6.5 9.5l3 9M2.5 18.5h8a4 4 0 0 1-8 0ZM25.5 9.5l-3 9M25.5 9.5l3 9M21.5 18.5h8a4 4 0 0 1-8 0Z"
+                  />
+                </svg>
+              </span>
+              <span class="card-index">01</span>
+            </span>
+            <h3>Direito Civil</h3>
+            <p>
+              Orientação em contratos, responsabilidade civil e proteção dos seus direitos nas
+              relações do dia a dia.
+            </p>
+            <span class="card-link">
+              Saiba como podemos ajudar
+              <b aria-hidden="true">↗</b>
+            </span>
+          </a>
+          <a class="practice-card" href="#contato" data-area="Família e Sucessões">
+            <img
+              class="card-photo"
+              src="/images/area-familia.webp"
+              alt=""
+              width="768"
+              height="512"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="card-head">
+              <span class="card-icon">
+                <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+                  <path d="M4.5 15 16 5.5 27.5 15M8 12.5V27h16V12.5" />
+                  <path
+                    d="M16 23.5c-3.2-2.1-4.7-3.8-4.7-5.6a2.3 2.3 0 0 1 4.7-.8 2.3 2.3 0 0 1 4.7.8c0 1.8-1.5 3.5-4.7 5.6Z"
+                  />
+                </svg>
+              </span>
+              <span class="card-index">02</span>
+            </span>
+            <h3>Família e Sucessões</h3>
+            <p>
+              Acolhimento e segurança jurídica em divórcios, guarda, inventários e planejamento
+              sucessório.
+            </p>
+            <span class="card-link">
+              Saiba como podemos ajudar
+              <b aria-hidden="true">↗</b>
+            </span>
+          </a>
+          <a class="practice-card" href="#contato" data-area="Direito Empresarial">
+            <img
+              class="card-photo"
+              src="/images/area-empresarial.webp"
+              alt=""
+              width="768"
+              height="512"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="card-head">
+              <span class="card-icon">
+                <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+                  <path
+                    d="M3.5 27h25M7 27V6.5h12V27M19 12.5h6V27M11 11h4M11 15h4M11 19h4M14 27v-4h-2"
+                  />
+                  <path d="M22 17h0M22 21h0" />
+                </svg>
+              </span>
+              <span class="card-index">03</span>
+            </span>
+            <h3>Direito Empresarial</h3>
+            <p>
+              Assessoria preventiva e estratégica para proteger relações comerciais e apoiar
+              decisões do seu negócio.
+            </p>
+            <span class="card-link">
+              Saiba como podemos ajudar
+              <b aria-hidden="true">↗</b>
+            </span>
+          </a>
+        </div>
+      </section>
 
-    <section class="practice section" id="atuacao"><div class="section-heading"><div><h2>Conhecimento que protege.<br><em>Estratégia que direciona.</em></h2></div><p>Um olhar especializado para cada desafio. Conheça nossas frentes de atuação.</p></div><div class="practice-grid"><a class="practice-card" href="#contato" data-area="Direito Civil"><img class="card-photo" src="/images/area-civil.webp" alt="" width="768" height="512" loading="lazy" decoding="async"><span class="card-head"><span class="card-icon"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 5.5V27M10 27h12M5.5 9.5 16 7.5l10.5 2"/><circle cx="16" cy="5" r="1"/><path d="M6.5 9.5 3.5 18.5M6.5 9.5l3 9M2.5 18.5h8a4 4 0 0 1-8 0ZM25.5 9.5l-3 9M25.5 9.5l3 9M21.5 18.5h8a4 4 0 0 1-8 0Z"/></svg></span><span class="card-index">01</span></span><h3>Direito Civil</h3><p>Orientação em contratos, responsabilidade civil e proteção dos seus direitos nas relações do dia a dia.</p><span class="card-link">Saiba como podemos ajudar <b aria-hidden="true">↗</b></span></a><a class="practice-card" href="#contato" data-area="Família e Sucessões"><img class="card-photo" src="/images/area-familia.webp" alt="" width="768" height="512" loading="lazy" decoding="async"><span class="card-head"><span class="card-icon"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M4.5 15 16 5.5 27.5 15M8 12.5V27h16V12.5"/><path d="M16 23.5c-3.2-2.1-4.7-3.8-4.7-5.6a2.3 2.3 0 0 1 4.7-.8 2.3 2.3 0 0 1 4.7.8c0 1.8-1.5 3.5-4.7 5.6Z"/></svg></span><span class="card-index">02</span></span><h3>Família e Sucessões</h3><p>Acolhimento e segurança jurídica em divórcios, guarda, inventários e planejamento sucessório.</p><span class="card-link">Saiba como podemos ajudar <b aria-hidden="true">↗</b></span></a><a class="practice-card" href="#contato" data-area="Direito Empresarial"><img class="card-photo" src="/images/area-empresarial.webp" alt="" width="768" height="512" loading="lazy" decoding="async"><span class="card-head"><span class="card-icon"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M3.5 27h25M7 27V6.5h12V27M19 12.5h6V27M11 11h4M11 15h4M11 19h4M14 27v-4h-2"/><path d="M22 17h0M22 21h0"/></svg></span><span class="card-index">03</span></span><h3>Direito Empresarial</h3><p>Assessoria preventiva e estratégica para proteger relações comerciais e apoiar decisões do seu negócio.</p><span class="card-link">Saiba como podemos ajudar <b aria-hidden="true">↗</b></span></a></div></section>
+      <section class="essence section" id="diferenciais">
+        <div>
+          <h2>
+            A diferença está
+            <br />
+            <em>em como cuidamos.</em>
+          </h2>
+          <p class="essence-intro">
+            Da primeira conversa a cada próximo passo, você encontra uma atuação próxima e
+            responsável.
+          </p>
+          <a class="button button-outline" href="#contato">
+            Encontre orientação
+            <span aria-hidden="true">↗</span>
+          </a>
+          <img
+            class="essence-photo"
+            src="/images/essencia-sala.webp"
+            alt="Canto de conversa com duas poltronas de couro, luminária acesa e luz suave da janela"
+            width="1024"
+            height="768"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="principles">
+          <article>
+            <span>01</span>
+            <div>
+              <h3>Você no centro da conversa</h3>
+              <p>
+                Tempo para ouvir, compreender suas necessidades e respeitar as particularidades da
+                sua história.
+              </p>
+            </div>
+          </article>
+          <article>
+            <span>02</span>
+            <div>
+              <h3>Clareza em cada etapa</h3>
+              <p>
+                Comunicação acessível sobre possibilidades, riscos e andamento. Sem promessas de
+                resultado.
+              </p>
+            </div>
+          </article>
+          <article>
+            <span>03</span>
+            <div>
+              <h3>Estratégia, não fórmulas prontas</h3>
+              <p>
+                Análise cuidadosa para orientar decisões e buscar soluções juridicamente adequadas
+                ao seu caso.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
 
-    <section class="essence section" id="diferenciais"><div><h2>A diferença está<br><em>em como cuidamos.</em></h2><p class="essence-intro">Da primeira conversa a cada próximo passo, você encontra uma atuação próxima e responsável.</p><a class="button button-outline" href="#contato">Encontre orientação <span aria-hidden="true">↗</span></a><img class="essence-photo" src="/images/essencia-sala.webp" alt="Canto de conversa com duas poltronas de couro, luminária acesa e luz suave da janela" width="1024" height="768" loading="lazy" decoding="async"></div><div class="principles"><article><span>01</span><div><h3>Você no centro da conversa</h3><p>Tempo para ouvir, compreender suas necessidades e respeitar as particularidades da sua história.</p></div></article><article><span>02</span><div><h3>Clareza em cada etapa</h3><p>Comunicação acessível sobre possibilidades, riscos e andamento. Sem promessas de resultado.</p></div></article><article><span>03</span><div><h3>Estratégia, não fórmulas prontas</h3><p>Análise cuidadosa para orientar decisões e buscar soluções juridicamente adequadas ao seu caso.</p></div></article></div></section>
+      <section class="faq section" id="duvidas">
+        <div>
+          <h2>
+            O primeiro passo
+            <br />
+            <em>pode ser mais simples.</em>
+          </h2>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>
+              Como funciona o primeiro atendimento?
+              <span aria-hidden="true">+</span>
+            </summary>
+            <p>
+              A conversa inicial permite compreender sua situação e identificar a orientação
+              necessária. Formato, disponibilidade e eventuais honorários devem ser confirmados com
+              o escritório antes do agendamento.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Quais documentos devo separar?
+              <span aria-hidden="true">+</span>
+            </summary>
+            <p>
+              Separe seus documentos de identificação e os registros relacionados ao assunto, como
+              contratos, notificações ou decisões. A equipe indicará o que será necessário após
+              conhecer o caso. Não envie documentos sensíveis neste primeiro contato.
+            </p>
+          </details>
+          <details>
+            <summary>
+              É possível garantir o resultado de um processo?
+              <span aria-hidden="true">+</span>
+            </summary>
+            <p>
+              Não. Cada situação depende de fatos, provas e da análise das autoridades competentes.
+              A atuação jurídica envolve orientação responsável, transparência sobre riscos e
+              dedicação técnica, nunca garantia de resultado.
+            </p>
+          </details>
+        </div>
+      </section>
 
-    <section class="faq section" id="duvidas"><div><h2>O primeiro passo<br><em>pode ser mais simples.</em></h2></div><div class="faq-list"><details><summary>Como funciona o primeiro atendimento?<span aria-hidden="true">+</span></summary><p>A conversa inicial permite compreender sua situação e identificar a orientação necessária. Formato, disponibilidade e eventuais honorários devem ser confirmados com o escritório antes do agendamento.</p></details><details><summary>Quais documentos devo separar?<span aria-hidden="true">+</span></summary><p>Separe seus documentos de identificação e os registros relacionados ao assunto, como contratos, notificações ou decisões. A equipe indicará o que será necessário após conhecer o caso. Não envie documentos sensíveis neste primeiro contato.</p></details><details><summary>É possível garantir o resultado de um processo?<span aria-hidden="true">+</span></summary><p>Não. Cada situação depende de fatos, provas e da análise das autoridades competentes. A atuação jurídica envolve orientação responsável, transparência sobre riscos e dedicação técnica, nunca garantia de resultado.</p></details></div></section>
+      <section class="contact section" id="contato">
+        <div class="contact-copy">
+          <h2>
+            Seu próximo passo
+            <br />
+            merece
+            <em>segurança.</em>
+          </h2>
+          <p>
+            Conte brevemente o que você precisa. Sua mensagem fica pronta para você revisar e enviar
+            ao escritório pelo WhatsApp.
+          </p>
+          <div class="contact-assurance">
+            <span aria-hidden="true">◇</span>
+            <span>Discrição, respeito e cuidado com a sua história.</span>
+          </div>
+        </div>
+        <!-- O número do WhatsApp aparece duas vezes: em data-whatsapp e no link do <noscript>. Troque os dois. O botão começa desabilitado e o script.js o habilita, para que nada seja enviado na URL antes de o JS carregar. -->
+        <form id="contact-form" data-whatsapp="5500000000000">
+          <label for="name">Como podemos chamar você?</label>
+          <input
+            id="name"
+            name="name"
+            placeholder="Seu nome"
+            autocomplete="name"
+            required
+            maxlength="100"
+          />
+          <label for="area">Sobre qual assunto gostaria de conversar?</label>
+          <select id="area" name="area" required>
+            <option value="">Selecione uma área</option>
+            <option>Direito Civil</option>
+            <option>Família e Sucessões</option>
+            <option>Direito Empresarial</option>
+            <option value="outro">Outro assunto</option>
+          </select>
+          <label for="message">
+            Uma breve descrição
+            <span>(opcional)</span>
+          </label>
+          <textarea
+            id="message"
+            name="message"
+            rows="2"
+            maxlength="1200"
+            placeholder="Não inclua informações confidenciais."
+          ></textarea>
+          <button class="button" type="submit" disabled>
+            Continuar no WhatsApp
+            <span aria-hidden="true">↗</span>
+          </button>
+          <noscript>
+            <p class="form-note">
+              O formulário precisa de JavaScript. Você pode
+              <a class="text-link" href="https://wa.me/5500000000000">
+                abrir uma conversa no WhatsApp
+              </a>
+              diretamente.
+            </p>
+          </noscript>
+          <p class="form-note">
+            Você revisa e envia a mensagem no WhatsApp. Nenhum dado é armazenado neste site.
+          </p>
+          <p id="form-status" role="status" aria-live="polite"></p>
+          <p id="whatsapp-fallback" hidden>
+            <a class="text-link" target="_blank" rel="noopener">
+              Abrir conversa no WhatsApp
+              <span aria-hidden="true">↗</span>
+            </a>
+          </p>
+        </form>
+      </section>
+    </main>
 
-    <section class="contact section" id="contato"><div class="contact-copy"><h2>Seu próximo passo<br>merece <em>segurança.</em></h2><p>Conte brevemente o que você precisa. Sua mensagem fica pronta para você revisar e enviar ao escritório pelo WhatsApp.</p><div class="contact-assurance"><span aria-hidden="true">◇</span> <span>Discrição, respeito e cuidado com a sua história.</span></div></div><!-- O número do WhatsApp aparece duas vezes: em data-whatsapp e no link do <noscript>. Troque os dois. O botão começa desabilitado e o script.js o habilita, para que nada seja enviado na URL antes de o JS carregar. --><form id="contact-form" data-whatsapp="5500000000000"><label for="name">Como podemos chamar você?</label><input id="name" name="name" placeholder="Seu nome" autocomplete="name" required maxlength="100"><label for="area">Sobre qual assunto gostaria de conversar?</label><select id="area" name="area" required><option value="">Selecione uma área</option><option>Direito Civil</option><option>Família e Sucessões</option><option>Direito Empresarial</option><option value="outro">Outro assunto</option></select><label for="message">Uma breve descrição <span>(opcional)</span></label><textarea id="message" name="message" rows="2" maxlength="1200" placeholder="Não inclua informações confidenciais."></textarea><button class="button" type="submit" disabled>Continuar no WhatsApp <span aria-hidden="true">↗</span></button><noscript><p class="form-note">O formulário precisa de JavaScript. Você pode <a class="text-link" href="https://wa.me/5500000000000">abrir uma conversa no WhatsApp</a> diretamente.</p></noscript><p class="form-note">Você revisa e envia a mensagem no WhatsApp. Nenhum dado é armazenado neste site.</p><p id="form-status" role="status" aria-live="polite"></p><p id="whatsapp-fallback" hidden><a class="text-link" target="_blank" rel="noopener">Abrir conversa no WhatsApp <span aria-hidden="true">↗</span></a></p></form></section>
-  </main>
-
-  <footer><div class="footer-top"><a class="brand" href="#inicio"><span class="brand-symbol" aria-hidden="true">V<span></span></span><span>VÉRTICE <small>ADVOCACIA & CONSULTORIA</small></span></a><p>Direito com propósito.<br>Relações com confiança.</p><a href="#inicio" class="back-top">Voltar ao início <span aria-hidden="true">↑</span></a></div><div class="footer-bottom"><p>© <span id="year">2026</span> Vértice. Layout demonstrativo.</p><p>Nome, áreas e dados profissionais sujeitos à validação do escritório.</p></div></footer>
-</body>
+    <footer>
+      <div class="footer-top">
+        <a class="brand" href="#inicio">
+          <span class="brand-symbol" aria-hidden="true">
+            V
+            <span></span>
+          </span>
+          <span>
+            VÉRTICE
+            <small>ADVOCACIA & CONSULTORIA</small>
+          </span>
+        </a>
+        <p>
+          Direito com propósito.
+          <br />
+          Relações com confiança.
+        </p>
+        <a href="#inicio" class="back-top">
+          Voltar ao início
+          <span aria-hidden="true">↑</span>
+        </a>
+      </div>
+      <div class="footer-bottom">
+        <p>
+          ©
+          <span id="year">2026</span>
+          Vértice. Layout demonstrativo.
+        </p>
+        <p>Nome, áreas e dados profissionais sujeitos à validação do escritório.</p>
+      </div>
+    </footer>
+  </body>
 </html>
