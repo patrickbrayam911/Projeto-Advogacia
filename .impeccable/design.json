@@ -1,0 +1,334 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T23:40:00Z",
+  "title": "Design System: Vértice Advocacia & Consultoria",
+  "extensions": {
+    "colorMeta": {
+      "scale-bronze": {
+        "role": "primary",
+        "displayName": "Bronze de Balança",
+        "canonical": "#baa16d",
+        "tonalRamp": [
+          "#2e2719",
+          "#4a3f28",
+          "#66573a",
+          "#85724d",
+          "#a28c5e",
+          "#baa16d",
+          "#d0b780",
+          "#e8d9b4"
+        ]
+      },
+      "scale-bronze-lit": {
+        "role": "primary",
+        "displayName": "Bronze Aceso",
+        "canonical": "#d0b780"
+      },
+      "bronze-text": {
+        "role": "primary",
+        "displayName": "Bronze Suave",
+        "canonical": "#c8b488"
+      },
+      "dark-stone": {
+        "role": "neutral",
+        "displayName": "Pedra Escura",
+        "canonical": "#111310",
+        "tonalRamp": [
+          "#0b0c0a",
+          "#111310",
+          "#151711",
+          "#1a1d16",
+          "#20221b",
+          "#2c2f26",
+          "#3b3e33",
+          "#55584b"
+        ]
+      },
+      "stone-raised": {
+        "role": "neutral",
+        "displayName": "Pedra Elevada",
+        "canonical": "#1a1d16"
+      },
+      "stone-card-top": {
+        "role": "neutral",
+        "displayName": "Laje (topo)",
+        "canonical": "#1d2019"
+      },
+      "stone-card-bottom": {
+        "role": "neutral",
+        "displayName": "Laje (base)",
+        "canonical": "#151711"
+      },
+      "stone-frame": {
+        "role": "neutral",
+        "displayName": "Moldura de Pedra",
+        "canonical": "#20221b"
+      },
+      "warm-ivory": {
+        "role": "neutral",
+        "displayName": "Marfim Quente",
+        "canonical": "#eeeae0",
+        "tonalRamp": [
+          "#5f5d55",
+          "#7d7a71",
+          "#9c988d",
+          "#b8b4a8",
+          "#d2d0c2",
+          "#e2ded2",
+          "#eeeae0",
+          "#f7f4ec"
+        ]
+      },
+      "ivory-soft": {
+        "role": "neutral",
+        "displayName": "Marfim Suave",
+        "canonical": "#d2d0c2"
+      },
+      "sage-muted": {
+        "role": "neutral",
+        "displayName": "Sálvia",
+        "canonical": "#9c9e93",
+        "tonalRamp": [
+          "#2f302b",
+          "#45473f",
+          "#5c5e55",
+          "#70766a",
+          "#818575",
+          "#9c9e93",
+          "#b6b8ae",
+          "#d0d1c9"
+        ]
+      },
+      "sage-dim": {
+        "role": "neutral",
+        "displayName": "Sálvia Apagada",
+        "canonical": "#818575"
+      },
+      "ink-on-bronze": {
+        "role": "neutral",
+        "displayName": "Tinta sobre Bronze",
+        "canonical": "#161912"
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Filete",
+        "canonical": "#ffffff15"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline only, stacked short lines."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles, two lines with the second in bronze em."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Practice card names and principle titles."
+      },
+      "quote": {
+        "displayName": "Quote",
+        "purpose": "Pull quote beside a bronze opening mark."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Section paragraphs in sage muted, 1.75 leading."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Tracked uppercase eyebrows and index numbers."
+      },
+      "action": {
+        "displayName": "Action",
+        "purpose": "Button labels, paired with an 18px arrow glyph."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Hero description."
+      },
+      "body-compact": {
+        "displayName": "Body Compact",
+        "purpose": "Cards, principles, FAQ answers."
+      },
+      "ui": {
+        "displayName": "UI",
+        "purpose": "Nav, labels, links, assurance lines."
+      },
+      "note": {
+        "displayName": "Note",
+        "purpose": "Form note, captions, card links."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Decorative tracked captions only, 11px."
+      }
+    },
+    "shadows": [
+      {
+        "name": "illustration-cast",
+        "value": "drop-shadow(10px 20px 14px rgba(0,0,0,.6))",
+        "purpose": "Inside the scales SVG only; never on UI."
+      },
+      {
+        "name": "lamplight-glow",
+        "value": "radial-gradient(ellipse at 78% 40%, #3b3c272b, transparent 58%)",
+        "purpose": "Off-center warm glow that gives a section depth instead of a shadow."
+      }
+    ],
+    "motion": [
+      {
+        "name": "press-lift",
+        "value": "transform .2s, background .2s; translateY(-2px)",
+        "purpose": "Button hover."
+      },
+      {
+        "name": "card-lift",
+        "value": "transform .25s, border-color .25s; translateY(-6px)",
+        "purpose": "Practice card hover."
+      },
+      {
+        "name": "fade-in-blur",
+        "value": "1.2s, blur 4px → 0 (GSAP FadeContent)",
+        "purpose": "Entrance of the hero art and the architectural visual."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation/transition: none",
+        "purpose": "All motion off under prefers-reduced-motion; content stays visible."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile",
+        "value": "700px"
+      },
+      {
+        "name": "tablet",
+        "value": "1000px"
+      },
+      {
+        "name": "wide",
+        "value": "1600px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single bronze call to action in view.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Converse com nossa equipe <span>↗</span></a>",
+      "css": ".ds-btn-primary{background:#baa16d;color:#161912;border:1px solid #baa16d;padding:18px 23px;display:inline-flex;align-items:center;justify-content:space-between;gap:34px;font:600 14px 'DM Sans',Arial,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,transform .2s}.ds-btn-primary span{font-size:18px;font-weight:400}.ds-btn-primary:hover{background:#d0b780;transform:translateY(-2px)}.ds-btn-primary:focus-visible{outline:2px solid #baa16d;outline-offset:6px}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action on stone; bronze border, no fill.",
+      "html": "<a class=\"ds-btn-outline\" href=\"#\">Encontre orientação <span>↗</span></a>",
+      "css": ".ds-btn-outline{background:transparent;color:#c8b488;border:1px solid #baa16d;padding:18px 23px;display:inline-flex;align-items:center;justify-content:space-between;gap:34px;font:600 14px 'DM Sans',Arial,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,transform .2s}.ds-btn-outline span{font-size:18px;font-weight:400}.ds-btn-outline:hover{background:#baa16d15;transform:translateY(-2px)}.ds-btn-outline:focus-visible{outline:2px solid #baa16d;outline-offset:6px}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Square field with label above; bronze border on focus.",
+      "html": "<label class=\"ds-field\"><span>Como podemos chamar você?</span><input placeholder=\"Seu nome\"></label>",
+      "css": ".ds-field{display:flex;flex-direction:column;gap:10px;max-width:460px;font-family:'DM Sans',Arial,sans-serif}.ds-field>span{font-size:14px;color:#d2d0c2}.ds-field input{border:1px solid #ffffff20;background:#11140e88;border-radius:0;padding:13px 15px;color:#eeeae0;font:16px/1.5 'DM Sans',Arial,sans-serif;outline:none}.ds-field input::placeholder{color:#818575}.ds-field input:focus{border-color:#baa16d}"
+    },
+    {
+      "name": "Practice Card",
+      "kind": "card",
+      "refersTo": "practice-card",
+      "description": "Stone slab with index, bronze glyph, serif title and a hairline-split link row.",
+      "html": "<a class=\"ds-card\" href=\"#\"><span class=\"ds-card-index\">01</span><span class=\"ds-card-icon\"><svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><path d=\"M16 5.5V27M10 27h12M5.5 9.5 16 7.5l10.5 2\"/><circle cx=\"16\" cy=\"5\" r=\"1\"/><path d=\"M6.5 9.5 3.5 18.5M6.5 9.5l3 9M2.5 18.5h8a4 4 0 0 1-8 0ZM25.5 9.5l-3 9M25.5 9.5l3 9M21.5 18.5h8a4 4 0 0 1-8 0Z\"/></svg></span><h3>Direito Civil</h3><p>Orientação em contratos, responsabilidade civil e proteção dos seus direitos.</p><span class=\"ds-card-link\">Saiba como podemos ajudar <b>↗</b></span></a>",
+      "css": ".ds-card{position:relative;display:block;max-width:360px;padding:35px 28px 24px;border:1px solid #ffffff15;background:linear-gradient(145deg,#1d2019,#151711);color:#eeeae0;text-decoration:none;font-family:'DM Sans',Arial,sans-serif;transition:transform .25s,border-color .25s}.ds-card:hover{transform:translateY(-6px);border-color:#baa16d77}.ds-card:focus-visible{outline:2px solid #baa16d;outline-offset:6px}.ds-card-index{position:absolute;top:29px;right:27px;font-size:12px;color:#818575}.ds-card-icon{display:block;width:42px;height:42px;color:#baa16d;margin-bottom:28px}.ds-card-icon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}.ds-card h3{font:400 27px 'Cormorant Garamond',Georgia,serif;margin:0 0 15px}.ds-card p{font-size:15px;line-height:1.7;color:#9c9e93;margin:0 0 28px}.ds-card-link{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #ffffff15;padding-top:20px;font-size:13px;color:#bfad87}.ds-card-link b{font-size:18px;font-weight:400}"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "description": "Wordmark left, quiet links, bronze-underlined contact on the right.",
+      "html": "<header class=\"ds-nav\"><span class=\"ds-brand\"><b>V</b>VÉRTICE</span><nav><a href=\"#\">O escritório</a><a href=\"#\">Áreas de atuação</a><a href=\"#\">Nossa essência</a></nav><a class=\"ds-nav-cta\" href=\"#\">Vamos conversar <span>↗</span></a></header>",
+      "css": ".ds-nav{display:flex;align-items:center;justify-content:space-between;gap:32px;height:110px;padding:0 40px;background:#111310;border-bottom:1px solid #ffffff15;font-family:'DM Sans',Arial,sans-serif}.ds-brand{display:flex;align-items:center;gap:13px;font:29px 'Cormorant Garamond',Georgia,serif;letter-spacing:5px;color:#eeeae0}.ds-brand b{font-weight:400;font-size:49px;line-height:1;color:#baa16d;letter-spacing:0}.ds-nav nav{display:flex;gap:32px}.ds-nav nav a{font-size:14px;color:#c1c2b8;text-decoration:none}.ds-nav nav a:hover{color:#baa16d}.ds-nav a:focus-visible{outline:2px solid #baa16d;outline-offset:6px}.ds-nav-cta{font-size:14px;color:#d7c6a2;text-decoration:none;border-bottom:1px solid #baa16d88;padding:13px 0}.ds-nav-cta span{margin-left:23px;font-size:17px}"
+    },
+    {
+      "name": "FAQ Row",
+      "kind": "custom",
+      "description": "Native details row with a bronze plus that turns into a cross.",
+      "html": "<details class=\"ds-faq\"><summary>Como funciona o primeiro atendimento?<span>+</span></summary><p>A conversa inicial permite compreender sua situação e identificar a orientação necessária.</p></details>",
+      "css": ".ds-faq{max-width:520px;border-bottom:1px solid #ffffff15;background:#111310;color:#eeeae0;font-family:'DM Sans',Arial,sans-serif;padding:0 16px}.ds-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:25px;padding:23px 0;font-size:16px;line-height:1.5}.ds-faq summary::-webkit-details-marker{display:none}.ds-faq summary:focus-visible{outline:2px solid #baa16d;outline-offset:6px}.ds-faq summary span{color:#baa16d;font-size:20px;line-height:1;transition:transform .2s}.ds-faq[open] summary span{transform:rotate(45deg)}.ds-faq p{font-size:15px;line-height:1.75;color:#9c9e93;margin:0 0 20px}"
+    },
+    {
+      "name": "Section Headline",
+      "kind": "custom",
+      "description": "Two-line serif headline resolving in bronze; no eyebrow above.",
+      "html": "<h2 class=\"ds-heading\">Mais que processos.<br><em>Pessoas e histórias.</em></h2>",
+      "css": ".ds-heading{background:#111310;padding:32px;color:#eeeae0;font:400 48px/1.12 'Cormorant Garamond',Georgia,serif;letter-spacing:-1px;margin:0;text-wrap:balance}.ds-heading em{color:#baa16d;font-weight:400}"
+    }
+  ],
+  "narrative": {
+    "northStar": "O Gabinete Noturno",
+    "overview": "A study room in low light: dark stone walls, a brass lamp, a closed door. The system is built so the visitor feels they are in a private, attentive conversation rather than a showroom. Everything sits close to black and recedes. One warm metal, Scale Bronze, picks out what matters: the next step, the emphasized half of a headline, the index number of a principle.\n\nDensity is low and the pace is slow. Large classical serif headlines pair with a small, tightly-set sans for everything else. Sections are divided by hairlines and generous vertical space, not by boxes or color blocks. Ornament is limited to typographic glyphs (◇ ✦ ↗ ↓), a single sculptural illustration, and faint radial glows, as if lamplight were falling on a surface. Motion is a slow fade-in with a soft blur, never a bounce.\n\nPrecision carries the sense of luxury. Square corners, one-pixel lines, and type that is restrained in weight and generous in tracking. Nothing shouts, because the visitor arrives anxious and the room should lower their pulse.",
+    "keyCharacteristics": [
+      "Near-black, green-tinted stone ground with one warm bronze accent.",
+      "Classical serif for statements, small tracked sans for information.",
+      "Hairline dividers and square corners everywhere; no rounded UI.",
+      "Depth comes from tonal layering and lamplight glows, not drop shadows.",
+      "Headlines split in two, the second line set in bronze italic-weight `em`."
+    ],
+    "rules": [
+      {
+        "name": "The Single Lamp Rule",
+        "body": "Scale Bronze is the only chromatic color. It marks emphasis and action and covers well under 10% of any viewport. If a second accent seems necessary, use a bronze tint or a tonal stone step instead.",
+        "section": "colors"
+      },
+      {
+        "name": "The No Pure Extremes Rule",
+        "body": "There is no `#000` and no `#fff` as surface or text. The ground is green-black stone, the ink is warm ivory, and white appears only as a low-alpha hairline.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two-Line Headline Rule",
+        "body": "Section headlines state a plain fact on line one and resolve it in bronze `em` on line two (\"Mais que processos. / *Pessoas e histórias.*\"). Keep the serif at weight 400. Emphasis comes from color, never from bold.",
+        "section": "typography"
+      },
+      {
+        "name": "The Floor Rule",
+        "body": "Running copy starts at 15px and functional text never goes below 13px. Nothing on the page is smaller than 11px, and 11px is reserved for decorative tracked captions. Light-on-dark text gets extra leading (1.7–1.75), not extra weight.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lamplight Rule",
+        "body": "Depth is light, not lift. To make an area feel important, warm it with an off-center radial glow (≤20% alpha) or raise its stone one step. Don't add a box-shadow.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Motion-as-State Rule",
+        "body": "Elevation changes only on interaction: buttons rise 2px and cards rise 6px on hover, over 0.2–0.25s. Nothing floats at rest.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep Scale Bronze as the only accent and reserve the filled bronze button for the single primary action in view.",
+      "**Do** write section headlines as two lines, plain then bronze `em`, in Cormorant Garamond at weight 400.",
+      "**Do** separate content with 1px hairlines and space. Separate surfaces with a stone lightness step.",
+      "**Do** use square corners on every UI element.",
+      "**Do** pair actions with arrow glyphs (↗, ↓, ↑) set larger and lighter than their labels.",
+      "**Do** open each section directly with its headline; there are no eyebrows or kickers above headings.",
+      "**Do** draw icons as inline SVG line art in the card-icon style; typographic glyphs are reserved for ornament.",
+      "**Do** keep imagery and illustrations low-key: dark ground, a single warm light, bronze highlights.",
+      "**Do** honor `prefers-reduced-motion`: content must be visible without animation."
+    ],
+    "donts": [
+      "**Don't** use pure black or pure white, saturated colors, or a second accent hue.",
+      "**Don't** round corners or add pill shapes; the halo rings are the only circles.",
+      "**Don't** add drop shadows to cards, buttons, or panels; use the Lamplight Rule instead.",
+      "**Don't** bold the serif. Emphasis is bronze color, not weight.",
+      "**Don't** set running copy below 15px, functional text below 13px, or anything below 11px.",
+      "**Don't** add celebratory, flashy, or bouncy motion; transitions stay at 0.2–0.25s, and entrances are slow fades."
+    ]
+  }
+}

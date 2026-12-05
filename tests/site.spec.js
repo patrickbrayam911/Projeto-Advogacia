@@ -32,27 +32,32 @@ test('menu móvel, navegação e Escape', async ({ page }) => {
   await expect(page).toHaveURL(/#atuacao$/);
 });
 
-test('FAQ, formulário e cópia sem envio', async ({ page, context }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+test('FAQ e formulário abrem o WhatsApp com mensagem pronta', async ({ page }) => {
+  await page.addInitScript(() => { window.__opened = []; window.open = url => { window.__opened.push(url); return {}; }; });
   await page.goto('/');
   await page.getByText('Como funciona o primeiro atendimento?').click();
   await expect(page.getByText('A conversa inicial permite', { exact: false })).toBeVisible();
   await page.getByLabel('Como podemos chamar você?').fill('Maria Teste');
   await page.getByLabel('Sobre qual assunto').selectOption('Direito Civil');
   await page.getByLabel('Uma breve descrição').fill('Preciso revisar um contrato.');
-  await page.getByRole('button', { name: 'Copiar solicitação' }).click();
-  await expect(page.getByRole('status')).toContainText('Solicitação copiada');
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('Maria Teste');
+  await page.getByRole('button', { name: 'Continuar no WhatsApp' }).click();
+  await expect(page.getByRole('status')).toContainText('Abrimos o WhatsApp');
+  const [url] = await page.evaluate(() => window.__opened);
+  expect(url).toMatch(/^https:\/\/wa\.me\/\d+\?text=/);
+  const text = decodeURIComponent(new URL(url).searchParams.get('text'));
+  expect(text).toBe('Olá! Meu nome é Maria Teste. Gostaria de orientação sobre Direito Civil.\n\nPreciso revisar um contrato.');
 });
 
-test('cópia indisponível mostra texto selecionável', async ({ page }) => {
+test('pop-up bloqueado mostra link para o WhatsApp', async ({ page }) => {
+  await page.addInitScript(() => { window.open = () => null; });
   await page.goto('/');
-  await page.evaluate(() => Object.defineProperty(navigator.clipboard, 'writeText', { value: () => Promise.reject(new Error('denied')) }));
   await page.getByLabel('Como podemos chamar você?').fill('Ana');
   await page.getByLabel('Sobre qual assunto').selectOption('Outro assunto');
-  await page.getByRole('button', { name: 'Copiar solicitação' }).click();
-  await expect(page.getByRole('status')).toContainText('cópia automática não está disponível');
-  await expect(page.getByLabel('Solicitação preparada para copiar')).toHaveValue('Olá! Meu nome é Ana. Gostaria de orientação sobre Outro assunto.');
+  await page.getByRole('button', { name: 'Continuar no WhatsApp' }).click();
+  await expect(page.getByRole('status')).toContainText('Não foi possível abrir o WhatsApp');
+  const link = page.getByRole('link', { name: 'Abrir conversa no WhatsApp' });
+  await expect(link).toBeVisible();
+  await expect(link).toHaveAttribute('href', /wa\.me\/\d+\?text=Ol%C3%A1!%20Meu%20nome%20%C3%A9%20Ana/);
 });
 
 test('movimento reduzido preserva conteúdo', async ({ page }) => {
