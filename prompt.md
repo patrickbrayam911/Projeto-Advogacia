@@ -1,107 +1,102 @@
-# Prompts de imagem: Vértice Advocacia
+# Prompts de imagem: Vértice Advocacia (Leonardo.ai)
 
-Prompts prontos para colar no gerador de imagens (Midjourney, DALL·E, Imagen, Flux, Firefly…).
-Os prompts estão em inglês porque a maioria dos modelos responde melhor assim. A explicação de cada um está em português.
+Prompts prontos para colar no **Leonardo.ai**. Eles estão em inglês porque o modelo responde melhor assim; as explicações estão em português.
 
-Hoje o site não tem nenhuma imagem raster. A balança do hero é um SVG e as colunas do "O escritório" são desenhadas em CSS. As imagens abaixo substituem ou complementam esses pontos.
+## O que já temos e o que falta
 
-## Regras para todas as imagens
+Todas as imagens necessárias já foram geradas e estão no site, em `public/images/`. Os originais ficam em `design/imagens-originais/`.
 
-- **Paleta do site:** preto esverdeado `#111310`, painel `#181a16`, dourado envelhecido `#baa16d`, off-white quente `#eeeae0`. As imagens precisam ser escuras e de baixo contraste para conversar com o fundo.
-- **Proibido** (vem do PRODUCT.md e das regras da OAB):
-  - rostos reconhecíveis ou "advogados" que pareçam membros reais da equipe;
-  - texto, logos e brasões;
-  - símbolos oficiais (OAB, tribunais, bandeira);
-  - martelo de juiz (é um clichê importado dos EUA e não é usado no Brasil);
+| # | Imagem | Situação |
+|---|---|---|
+| 1 | Balança (topo da página) | Gerada, mas não usada: o desenho em SVG do topo foi mantido |
+| 2 | Colunata ("O escritório") | ✅ No site (`escritorio-colunas.webp`) |
+| 3a / 3b / 3c | Cards Civil, Família e Empresarial | ✅ No site (`area-*.webp`) |
+| 4 | Sala de conversa ("Nossa essência") | ✅ No site (`essencia-sala.webp`) |
+| 5 | Textura de fundo (contato) | ✅ No site, desfocada e bem apagada. Refazer só se quiser uma versão sem rejuntes |
+| 6 | Imagem de compartilhamento | ✅ Pronta (`og-vertice.jpg`, 1200×630, nome e slogan aplicados com as fontes do site) |
+
+Os prompts abaixo ficam como referência, para refazer ou criar variações.
+
+**Não precisa gerar:** favicon, ícone do iPhone e ícones das áreas. Eles já foram desenhados em SVG.
+
+Não se preocupe com os nomes dos arquivos. Salve em `public/` com qualquer nome e me diga qual é qual; eu renomeio, converto para WebP e ajusto o tamanho.
+
+---
+
+## Configuração no Leonardo.ai
+
+1. **Modelo:** um modelo fotográfico realista. Use o mais recente que o seu plano oferecer, por exemplo da família Phoenix ou Lucid. Use o mesmo modelo em todas as imagens.
+2. **Style / Preset:** *Photography* ou *Cinematic*. Evite *Dynamic*, *Illustration* e similares.
+3. **Contraste:** baixo ou médio. As imagens precisam ficar escuras e suaves para combinar com o fundo do site.
+4. **Referência de estilo:** esta é a configuração mais importante para os cards combinarem entre si.
+   - Para o **3b**, envie `public/practice-card.jpg` e `public/Família e Sucessões.jpg` como **Style Reference** (no Leonardo, fica no botão de *Image Guidance* / referência de imagem), com força média.
+   - Use **Style Reference**, não *Content Reference*, para o modelo copiar só a luz, a cor e a mesa, sem repetir os objetos.
+5. **Quantidade:** gere 4 variações por prompt e escolha a melhor.
+6. **Negative prompt:** cole sempre o bloco abaixo, se o seu modelo tiver esse campo. Alguns modelos novos não têm; nesse caso, o final de cada prompt já repete o essencial.
+
+```
+text, letters, words, watermark, logo, signature, readable writing, faces, people, hands, person, judge gavel, gavel, flag, coat of arms, bright colors, saturated colors, blue tones, purple tones, neon, white background, overexposed, cartoon, illustration, 3d render, plastic look, cluttered
+```
+
+### Regras para todas as imagens
+- **Paleta:** fundo verde-quase-preto `#111310`, bronze envelhecido `#baa16d`, marfim quente `#eeeae0`, madeira escura de nogueira.
+- **Proibido:**
+  - rostos ou pessoas;
+  - texto legível, logos e brasões;
+  - símbolos da OAB, de tribunais ou da bandeira;
+  - martelo de juiz (é um clichê dos EUA e não é usado no Brasil);
   - cenas de vitória ou comemoração (sugerem promessa de resultado).
-- **Saída:** gere em PNG na maior resolução possível. Depois converta para WebP/AVIF (o `sharp` já está nas dependências) e salve em `public/images/`.
-- **Sufixo comum**, para colar ao fim de cada prompt se o gerador não guardar estilo:
+
+---
+
+## 3b. Card Família e Sucessões (prioridade)
+
+**Dimensões no Leonardo:** proporção **3:2**, por exemplo 1536×1024. Se o seu plano só oferecer quadrado, gere 1024×1024 mesmo, com o objeto bem no centro.
+**Referência de estilo:** `practice-card.jpg` + `Família e Sucessões.jpg` (veja o passo 4).
+
+O card precisa ter a mesma mesa de nogueira, a mesma luz lateral de janela e o mesmo ângulo dos outros dois. O tema é **acolhimento e continuidade da família**, sem mostrar pessoas.
 
 ```
-low-key editorial photography, deep green-black shadows, muted aged-gold highlights, warm off-white accents, soft directional window light, fine film grain, shallow depth of field, quiet and serene mood, no text, no logos, no recognizable faces
+Still life photograph on a dark walnut desk: an old brass house key resting on a folded cream linen ribbon beside a closed, worn leather-bound family album, a small sprig of dried olive branch, soft warm window light from the left with gentle falloff, deep green-black background, muted aged-gold highlights on the brass, overhead three-quarter angle, calm and tender mood, minimal composition with generous empty space, low-key editorial photography, fine film grain, shallow depth of field, no people, no hands, no faces, no readable text, no logos
+```
+
+**Alternativa**, se a primeira sair cheia demais:
+```
+Still life photograph on a dark walnut desk: two antique brass keys on a single ring lying on a closed leather notebook, soft warm window light from the left, deep green-black background, muted aged-gold highlights, overhead three-quarter angle, quiet and intimate mood, minimal composition, low-key editorial photography, fine film grain, no people, no hands, no readable text, no logos
 ```
 
 ---
 
-## 1. Hero: escultura da balança (opcional, substitui o SVG)
+## 6. Imagem de compartilhamento (opcional: refazer no formato certo)
 
-**Onde:** `.hero-art`, à direita do título. **Proporção:** 4:5 (ex.: 1600×2000). **Arquivo:** `public/images/hero-balanca.webp`
+**Dimensões no Leonardo:** a maior opção larga disponível, perto de **1.91:1**. Por exemplo 1536×800, ou 16:9 em 1824×1024 (eu recorto para 1200×630).
+**Referência de estilo:** `Imagem de compartilhamento.jpg` + `hero-art.jpg`.
 
-Só vale a pena se a foto ficar claramente melhor que o SVG. Ela precisa de fundo escuro uniforme para o halo dourado do CSS continuar funcionando.
-
-```
-A sculptural bronze and brushed brass balance scale standing on a dark green-black stone plinth, perfectly balanced pans, photographed in a dark studio against a seamless deep green-black (#111310) backdrop, single soft key light from upper left creating a gentle golden rim on the metal, subtle reflections, centered composition with generous empty space above, museum object photography, low-key editorial photography, muted aged-gold highlights (#baa16d), fine film grain, no text, no logos, no people, 4:5
-```
-
-## 2. O escritório: colunas clássicas (substitui as colunas em CSS)
-
-**Onde:** `.about-visual` (`.architecture`). **Proporção:** 4:5 ou 3:4 (ex.: 1500×2000). **Arquivo:** `public/images/escritorio-colunas.webp`
+Deixe os dois terços da esquerda **vazios**. O nome "VÉRTICE" e o slogan entram depois, em código, com as fontes do site; o gerador não deve escrever nada.
 
 ```
-Close architectural detail of classical stone columns in a quiet colonnade at dusk, Brazilian neoclassical civic architecture, warm low sunlight grazing the fluted columns and casting long soft shadows, deep green-black shadows, stone tones of warm off-white and aged gold, calm and timeless, vertical composition with negative space on the left for overlaid text, low-key editorial photography, fine film grain, no people, no text, no signage, 4:5
-```
-
-## 3. Áreas de atuação: três still lifes (um por card)
-
-**Onde:** `.practice-card`, como imagem de topo ou fundo sutil. **Proporção:** 3:2 (ex.: 1800×1200), as três com a mesma luz e o mesmo ângulo para formarem um conjunto. Gere as três na mesma sessão ou com a mesma *seed* ou referência de estilo.
-
-### 3a. Direito Civil
-**Arquivo:** `public/images/area-civil.webp`
-```
-Still life on a dark walnut desk: a neatly stacked contract with blank, unreadable pages, a classic fountain pen with gold nib resting diagonally, a brass paperweight, soft window light from the left, deep green-black background, muted aged-gold highlights, overhead three-quarter angle, minimal and orderly, low-key editorial photography, fine film grain, no readable text, no logos, no people, 3:2
-```
-
-### 3b. Família e Sucessões
-**Arquivo:** `public/images/area-familia.webp`
-```
-Still life on a dark walnut desk: an old brass house key on a linen ribbon, a closed leather-bound family album, a small sprig of dried olive branch, soft warm window light from the left, deep green-black background, muted aged-gold highlights, overhead three-quarter angle, tender and calm, low-key editorial photography, fine film grain, no readable text, no photographs of faces, no people, 3:2
-```
-
-### 3c. Direito Empresarial
-**Arquivo:** `public/images/area-empresarial.webp`
-```
-Still life on a dark walnut desk: a closed black leather portfolio, a brass desk compass, a folded architectural blueprint with unreadable lines, a reading glasses pair, soft window light from the left, deep green-black background, muted aged-gold highlights, overhead three-quarter angle, precise and strategic, low-key editorial photography, fine film grain, no readable text, no logos, no people, 3:2
-```
-
-## 4. Nossa essência: ambiente de conversa
-
-**Onde:** seção `#diferenciais`, ao lado dos princípios ou como faixa larga. **Proporção:** 16:9 (ex.: 2400×1350). **Arquivo:** `public/images/essencia-sala.webp`
-
-Mostra o "você no centro da conversa" sem mostrar pessoas reais. São duas cadeiras frente a frente, à espera.
-
-```
-An intimate, quiet meeting corner in a refined law office: two leather armchairs facing each other across a small round walnut table with two glasses of water and a closed notebook, tall window with sheer curtains letting in soft late-afternoon light, dark green-black walls, aged-gold brass lamp glowing softly, shelves of unlabeled leather books blurred in the background, welcoming and discreet atmosphere, low-key editorial interior photography, fine film grain, no people, no text, 16:9
-```
-
-## 5. Textura de fundo (contato e rodapé)
-
-**Onde:** fundo sutil de `#contato` ou do rodapé, com opacidade baixa via CSS. **Proporção:** 1:1, deve repetir sem emenda (ex.: 1024×1024). **Arquivo:** `public/images/textura-pedra.webp`
-
-```
-Seamless tileable texture of dark green-black honed stone with very faint warm veining in aged gold, extremely subtle, low contrast, matte surface, even lighting, no vignette, no objects, top-down flat scan, 1:1
-```
-
-## 6. Imagem de compartilhamento (Open Graph / WhatsApp)
-
-**Onde:** `<meta property="og:image">` no `index.html`. **Proporção:** 1200×630 (1.91:1). **Arquivo:** `public/images/og-vertice.jpg` (JPG, para compatibilidade com o WhatsApp).
-
-Gere só a imagem de fundo. O nome "VÉRTICE" e o slogan devem ser aplicados depois, em código ou num editor, com as fontes do site (Cormorant Garamond e DM Sans), porque geradores erram letras.
-
-```
-Wide minimal composition: a small bronze and brass balance scale placed far right on a dark green-black stone surface, vast empty deep green-black (#111310) space on the left two-thirds for typography, single soft golden rim light, subtle film grain, elegant and quiet, low-key editorial still life photography, no text, no logos, 1.91:1
+Wide minimal still life: a small antique bronze and brass balance scale placed on the far right of a dark green-black marble plinth, the left two-thirds of the frame completely empty deep green-black (#111310) wall for typography, single soft golden rim light from the upper right, subtle film grain, elegant and quiet, low-key editorial still life photography, no text, no letters, no logos, no people
 ```
 
 ---
 
-## Não precisa gerar
+## 5. Textura de fundo (opcional: refazer sem emenda)
 
-Favicon, ícone do iPhone e ícones das áreas já foram desenhados em SVG (`public/favicon.svg`, `public/apple-touch-icon.png`).
+**Dimensões:** 1024×1024 (quadrado).
+**No Leonardo:** ative a opção **Tiling** (repetição sem emenda), se o modelo escolhido oferecer. Sem ela, a textura não repete sem emenda.
+**Referência de estilo:** `Textura de fundo.jpg`, que tem a cor certa.
+
+```
+Seamless tileable texture of dark green-black honed marble, one continuous slab with no tiles and no grout lines, very faint thin warm veining in aged gold, extremely subtle and low contrast, matte surface, perfectly even flat lighting, no vignette, no shadows, no objects, top-down flat scan
+```
+
+---
 
 ## Depois de gerar
 
-Coloque os arquivos em `public/images/` com os nomes acima e me avise. Eu integro no HTML e no CSS:
-- `<picture>` com WebP/AVIF;
-- `width`/`height` definidos para evitar layout shift;
-- `alt` descritivo, ou `aria-hidden` nas imagens decorativas;
-- `loading="lazy"` em tudo abaixo da dobra;
-- conferência nas larguras 360/390/768/1440 com os testes do Playwright.
+Salve em `public/` e me diga qual arquivo é qual. Eu faço o resto:
+- renomeio os arquivos para `public/images/` (nomes sem espaço nem acento);
+- converto para WebP;
+- recorto nas proporções certas (cards 3:2, colunata 4:5, compartilhamento 1200×630);
+- coloco no HTML e no CSS, com `alt`, `loading="lazy"` e tamanhos definidos;
+- confiro em todas as larguras com os testes.

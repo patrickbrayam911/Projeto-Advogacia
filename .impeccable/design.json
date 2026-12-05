@@ -243,7 +243,7 @@
       "name": "Practice Card",
       "kind": "card",
       "refersTo": "practice-card",
-      "description": "Stone slab with index, bronze glyph, serif title and a hairline-split link row.",
+      "description": "Stone slab with a full-bleed 3:2 still-life photo, icon and index row, serif title and a hairline-split link row.",
       "html": "<a class=\"ds-card\" href=\"#\"><span class=\"ds-card-index\">01</span><span class=\"ds-card-icon\"><svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><path d=\"M16 5.5V27M10 27h12M5.5 9.5 16 7.5l10.5 2\"/><circle cx=\"16\" cy=\"5\" r=\"1\"/><path d=\"M6.5 9.5 3.5 18.5M6.5 9.5l3 9M2.5 18.5h8a4 4 0 0 1-8 0ZM25.5 9.5l-3 9M25.5 9.5l3 9M21.5 18.5h8a4 4 0 0 1-8 0Z\"/></svg></span><h3>Direito Civil</h3><p>Orientação em contratos, responsabilidade civil e proteção dos seus direitos.</p><span class=\"ds-card-link\">Saiba como podemos ajudar <b>↗</b></span></a>",
       "css": ".ds-card{position:relative;display:block;max-width:360px;padding:35px 28px 24px;border:1px solid #ffffff15;background:linear-gradient(145deg,#1d2019,#151711);color:#eeeae0;text-decoration:none;font-family:'DM Sans',Arial,sans-serif;transition:transform .25s,border-color .25s}.ds-card:hover{transform:translateY(-6px);border-color:#baa16d77}.ds-card:focus-visible{outline:2px solid #baa16d;outline-offset:6px}.ds-card-index{position:absolute;top:29px;right:27px;font-size:12px;color:#818575}.ds-card-icon{display:block;width:42px;height:42px;color:#baa16d;margin-bottom:28px}.ds-card-icon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}.ds-card h3{font:400 27px 'Cormorant Garamond',Georgia,serif;margin:0 0 15px}.ds-card p{font-size:15px;line-height:1.7;color:#9c9e93;margin:0 0 28px}.ds-card-link{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #ffffff15;padding-top:20px;font-size:13px;color:#bfad87}.ds-card-link b{font-size:18px;font-weight:400}"
     },
@@ -319,7 +319,7 @@
       "**Do** pair actions with arrow glyphs (↗, ↓, ↑) set larger and lighter than their labels.",
       "**Do** open each section directly with its headline; there are no eyebrows or kickers above headings.",
       "**Do** draw icons as inline SVG line art in the card-icon style; typographic glyphs are reserved for ornament.",
-      "**Do** keep imagery and illustrations low-key: dark ground, a single warm light, bronze highlights.",
+      "**Do** keep imagery and illustrations low-key: dark ground, a single warm light, bronze highlights. Photographs are still lifes and empty interiors on dark walnut and stone, with no people. Card photos share the same desk, light and angle. Sources live in `design/imagens-originais/`, and served WebP files live in `public/images/`.",
       "**Do** honor `prefers-reduced-motion`: content must be visible without animation."
     ],
     "donts": [

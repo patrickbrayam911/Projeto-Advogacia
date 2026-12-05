@@ -148,9 +148,9 @@ A single-accent palette: dark green-black stones layered by a few lightness step
 
 ### Neutral
 - **Pedra Escura / Dark Stone**: the page ground and the text color on bronze surfaces (via Ink on Bronze).
-- **Stone Raised**: the contact section, the one full-bleed panel that marks the destination of the page.
+- **Stone Raised**: the contact section, the one full-bleed panel that marks the destination of the page. A blurred dark-marble photo sits under a ~84% Stone Raised veil: visible as soft material, never as a picture.
 - **Stone Card** (top to bottom gradient at 145°): practice cards, a barely perceptible slab.
-- **Stone Frame**: the framed architectural visual in "O escritório".
+- **Stone Frame**: the frame behind the colonnade photograph in "O escritório".
 - **Warm Ivory**: headlines and primary text. Never pure white.
 - **Ivory Soft**: form labels.
 - **Sage Muted**: body paragraphs, descriptions, secondary copy.
@@ -208,7 +208,7 @@ Anchor scrolling is smooth, with a 100px scroll padding (25px on mobile).
 
 ## Elevation & Depth
 
-The system is flat and tonally layered. Surfaces separate by a step in stone lightness (dark stone → card → raised → frame) and by hairline borders, never by drop shadows on UI. Atmosphere comes from large, low-alpha radial gradients of olive and bronze, placed off-center like lamplight on a wall. Real shadows exist only inside illustrations: the scales SVG's drop shadow and the CSS columns' cast shadows.
+The system is flat and tonally layered. Surfaces separate by a step in stone lightness (dark stone → card → raised → frame) and by hairline borders, never by drop shadows on UI. Atmosphere comes from large, low-alpha radial gradients of olive and bronze, placed off-center like lamplight on a wall. Real shadows exist only inside illustrations and photographs: the scales SVG's drop shadow and the light already in the photos.
 
 ### Named Rules
 **The Lamplight Rule.** Depth is light, not lift. To make an area feel important, warm it with an off-center radial glow (≤20% alpha) or raise its stone one step. Don't add a box-shadow.
@@ -236,7 +236,7 @@ Contained and precise: square forms, one-pixel lines, minimal travel.
 - **Shadow Strategy:** none (see Lamplight Rule).
 - **Border:** hairline at rest, bronze at ~47% alpha on hover, with a 6px lift.
 - **Internal Padding:** 35px top, 28px sides, 24px bottom.
-- **Anatomy:** index number top-right in Sage Dim, a bronze line icon (42px, authored inline SVG on a 32-unit grid, 1.15 stroke, round caps and joins, `currentColor`), serif title, muted body, and a footer row split by a hairline holding "Saiba como podemos ajudar" and a ↗.
+- **Anatomy:** a full-bleed 3:2 still-life photograph on top, separated by a hairline. It zooms to 1.03 over 0.6s on hover, inside the card's clipped edge. Below it, a head row holds the bronze line icon on the left and the index number on the right in Sage Dim. The icon is 42px, authored inline SVG on a 32-unit grid, 1.15 stroke, round caps and joins, `currentColor`. Then come the serif title, the muted body, and a footer row split by a hairline holding "Saiba como podemos ajudar" and a ↗.
 
 ### Inputs / Fields
 - **Style:** 1px white-12% border, Dark Stone at ~53% alpha behind, square corners, 13×15px padding, 16px text. Labels sit above in Ivory Soft. Optional hints are in Sage Muted.
@@ -267,7 +267,7 @@ The hero's sculptural balance scale is drawn as inline SVG in a bronze gradient 
 - **Do** open each section directly with its headline; there are no eyebrows or kickers above headings.
 - **Do** draw icons as inline SVG line art in the card-icon style; typographic glyphs are reserved for ornament.
 - **Do** pair actions with arrow glyphs (↗, ↓, ↑) set larger and lighter than their labels.
-- **Do** keep imagery and illustrations low-key: dark ground, a single warm light, bronze highlights.
+- **Do** keep imagery and illustrations low-key: dark ground, a single warm light, bronze highlights. Photographs are still lifes and empty interiors on dark walnut and stone, with no people. Card photos share the same desk, light and angle. Sources live in `design/imagens-originais/`, and served WebP files live in `public/images/`.
 - **Do** honor `prefers-reduced-motion`: content must be visible without animation.
 
 ### Don't:
