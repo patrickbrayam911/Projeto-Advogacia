@@ -8,11 +8,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 npm run dev            # Vite dev server on 0.0.0.0
 npm run build          # production build to dist/
 npm run preview        # serve the build
+npm run format         # Prettier (CI runs npm run format:check)
 npm test               # Playwright suite (starts its own dev server on port 5197)
 npx playwright test -g "menu móvel"   # run a single test by name
 ```
 
-Playwright reuses an already-running server on port 5197 outside CI. There is no linter or formatter configured.
+Playwright reuses an already-running server on port 5197 outside CI. Prettier formats HTML, CSS and JS (`.prettierrc.json`, HTML whitespace `ignore`; Markdown is excluded). There is no linter. GitHub Actions (`.github/workflows/ci.yml`) runs format check, build and tests on pushes to `main` and on PRs.
 
 ## Architecture
 
@@ -22,7 +23,7 @@ This is a single-page landing site for **Vértice Advocacia**, a fictional law o
 - **`script.js`**: vanilla JS for the mobile menu (aria-expanded, Escape, closes at ≥701px), the footer year, and the contact form. The form **does not send anything itself**. It builds a message and opens `https://wa.me/<number>?text=…` in a new tab. The number comes from `data-whatsapp` on `#contact-form` and is a placeholder. If `window.open` is blocked, it reveals the `#whatsapp-fallback` link.
 - **Entrance reveal**: an inline script in `<head>` adds `.js` to `<html>`. `.js .reveal` (on `.hero-art` and `.about-visual`) starts at opacity 0 with a blur, and `script.js` adds `.is-visible` through an IntersectionObserver. Under `prefers-reduced-motion` the CSS forces it visible, and tests assert opacity 1 in both cases. There is no framework: the only runtime JS is `script.js`.
 - **Practice cards** carry `data-area`. Clicking one preselects `#area`, scrolls to `#contato` and focuses `#name`.
-- **`styles.css`**: minified-style CSS with one long rule line plus media queries at 1600/1000/700px and reduced motion. The `:root` custom properties are the palette from DESIGN.md (`--bg`, `--stone-*`, `--card-*`, `--gold*`, `--bronze-*`, `--ivory-*`, `--muted`, `--dim`, `--line*`) plus `--serif` (Cormorant Garamond) and `--sans` (DM Sans), self-hosted via `@font-face` at the top of the file. Use the variables. The only literal colors left are glow, veil and wash effect values. The about visual, card tops, essence section and contact background use photos from `public/images/` (WebP, made with `sharp` from the originals in `design/imagens-originais/`, which are not served). The hero keeps its SVG on purpose. Static assets live in `public/` and are served from the site root: self-hosted fonts in `public/fonts/`, `favicon.svg` and `apple-touch-icon.png`, and generated images in `public/images/` (prompts in `prompt.md`). The `og:image` meta must become an absolute URL at deploy.
+- **`styles.css`**: Prettier-formatted CSS split by `/* ── Section ── */` comments, with media queries at 1600/1000/700px and reduced motion. The `:root` custom properties are the palette from DESIGN.md (`--bg`, `--stone-*`, `--card-*`, `--gold*`, `--bronze-*`, `--ivory-*`, `--muted`, `--dim`, `--line*`) plus `--serif` (Cormorant Garamond) and `--sans` (DM Sans), self-hosted via `@font-face` at the top of the file. Use the variables. The only literal colors left are glow, veil and wash effect values. The about visual, card tops, essence section and contact background use photos from `public/images/` (WebP, made with `sharp` from the originals in `design/imagens-originais/`, which are gitignored and kept only locally). The hero keeps its SVG on purpose. Static assets live in `public/` and are served from the site root: self-hosted fonts in `public/fonts/`, `favicon.svg` and `apple-touch-icon.png`, and generated images in `public/images/` (prompts in `prompt.md`). The `og:image` meta must become an absolute URL at deploy.
 
 ## Tests
 
