@@ -175,3 +175,43 @@ test.describe('sem JavaScript', () => {
     ).toHaveAttribute('href', /^https:\/\/wa\.me\/\d+$/);
   });
 });
+
+test('cabeçalho some ao rolar para baixo e volta ao rolar para cima', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const header = page.locator('.header');
+  await page.mouse.wheel(0, 1200);
+  await expect(header).toHaveClass(/is-hidden/);
+  await expect(header).toHaveClass(/is-stuck/);
+  await page.mouse.wheel(0, -300);
+  await expect(header).not.toHaveClass(/is-hidden/);
+  await expect(header).toBeInViewport();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test('rodapé traz a identificação da OAB e o link de privacidade', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('footer')).toContainText('inscrita na OAB');
+  await expect(page.locator('footer').getByText('Layout demonstrativo')).toBeVisible();
+  await page.locator('footer').getByRole('link', { name: 'Política de privacidade' }).click();
+  await expect(page).toHaveURL(/\/privacidade\.html$/);
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Política de');
+});
+
+for (const width of [390, 1440]) {
+  test(`página de privacidade em ${width}px`, async ({ page }) => {
+    const errors = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/privacidade.html');
+    await expect(page.getByRole('heading', { name: 'O que este site coleta' })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
+    const { violations } = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
+      .analyze();
+    expect(violations.map((v) => v.id)).toEqual([]);
+    expect(errors).toEqual([]);
+  });
+}

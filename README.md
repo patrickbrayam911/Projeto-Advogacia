@@ -24,6 +24,7 @@ Na primeira vez, instale o navegador dos testes com `npx playwright install chro
 | Arquivo | O que tem |
 |---|---|
 | `index.html` | Todo o conteúdo e os textos (pt-BR), seção por seção |
+| `privacidade.html` | Modelo de política de privacidade (mesmo cabeçalho, rodapé, CSS e JS) |
 | `styles.css` | Estilos, com títulos de seção; cores e fontes em variáveis no `:root` |
 | `script.js` | Menu móvel, animação de entrada, cards de área e formulário → WhatsApp |
 | `public/` | Fontes self-hosted, favicon e imagens WebP (servidos na raiz do site) |
@@ -35,9 +36,10 @@ Na primeira vez, instale o navegador dos testes com `npx playwright install chro
 
 1. **WhatsApp:** troque o número `5500000000000` (formato internacional, só dígitos) em **dois lugares** do `index.html`: o atributo `data-whatsapp` do `#contact-form` e o link dentro do `<noscript>` logo abaixo.
 2. **Áreas de atuação:** cada área aparece em dois pontos do `index.html`: no card (`data-area="…"` e o texto) e como `<option>` no `<select id="area">`. O valor de `data-area` precisa ser idêntico ao texto da opção, porque o card preenche o assunto no formulário.
-3. **Nome e textos:** o nome está no `<title>`, nas metas `og:*` e `description`, no cabeçalho e no rodapé.
-4. **Compartilhamento:** ao publicar, troque `og:image` por uma URL absoluta (`https://seu-dominio/images/og-vertice.jpg`) e acrescente `og:url`. O WhatsApp não mostra a prévia com caminho relativo.
-5. **Imagens:** gere as imagens, guarde os originais em `design/imagens-originais/` (pasta ignorada pelo git) e salve versões WebP otimizadas em `public/images/`. O projeto usa o [`sharp`](https://sharp.pixelplumbing.com/), já instalado, para a conversão.
+3. **Campos entre colchetes:** tudo que está `[assim]` é um dado a preencher pelo escritório: endereço e e-mail no contato, inscrição na OAB da sociedade e do responsável técnico no rodapé (exigência do Código de Ética, art. 44), e o contato do encarregado de dados e a data em `privacidade.html`. Revise também o texto da política de privacidade com quem cuida da LGPD no escritório.
+4. **Nome e textos:** o nome está no `<title>`, nas metas `og:*` e `description`, no cabeçalho e no rodapé.
+5. **Compartilhamento:** ao publicar, troque `og:image` por uma URL absoluta (`https://seu-dominio/images/og-vertice.jpg`) e acrescente `og:url`. O WhatsApp não mostra a prévia com caminho relativo.
+6. **Imagens:** gere as imagens, guarde os originais em `design/imagens-originais/` (pasta ignorada pelo git) e salve versões WebP otimizadas em `public/images/`. O projeto usa o [`sharp`](https://sharp.pixelplumbing.com/), já instalado, para a conversão.
 
 ### Regras que o conteúdo precisa respeitar
 
