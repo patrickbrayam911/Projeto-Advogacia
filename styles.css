@@ -958,13 +958,6 @@ footer {
 .legal {
   max-width: 760px;
 }
-.legal-kicker {
-  margin-bottom: 18px;
-  font-size: 11px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--bronze-dim);
-}
 .legal h1 {
   font-size: clamp(44px, 6vw, 64px);
 }
