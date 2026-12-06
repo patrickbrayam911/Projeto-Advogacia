@@ -8,14 +8,14 @@ Todas as imagens necessárias já foram geradas e estão no site, em `public/ima
 
 | # | Imagem | Situação |
 |---|---|---|
-| 1 | Balança (topo da página) | Gerada, mas não usada: o desenho em SVG do topo foi mantido |
-| 2 | Colunata ("O escritório") | ✅ No site (`escritorio-colunas.webp`) |
+| 1 | Balança (topo da página) | Gerada, mas não usada: o topo agora tem a marca "vértice" em SVG |
+| 2 | Colunata ("O escritório") | ⚠️ No site, mas a crítica apontou colunas como clichê. **Gerar o 7** para substituir |
 | 3a / 3b / 3c | Cards Civil, Família e Empresarial | ✅ No site (`area-*.webp`) |
-| 4 | Sala de conversa ("Nossa essência") | ✅ No site (`essencia-sala.webp`) |
+| 4 | Sala de conversa ("Nossa essência") | ⚠️ No site, mas as taças de vinho destoam da sobriedade. **Gerar o 8** para substituir |
 | 5 | Textura de fundo (contato) | ✅ No site, desfocada e bem apagada. Refazer só se quiser uma versão sem rejuntes |
 | 6 | Imagem de compartilhamento | ✅ Pronta (`og-vertice.jpg`, 1200×630, nome e slogan aplicados com as fontes do site) |
 
-Os prompts abaixo ficam como referência, para refazer ou criar variações.
+**Para gerar agora: 7 e 8.** Os demais prompts ficam como referência, para refazer ou criar variações.
 
 **Não precisa gerar:** favicon, ícone do iPhone e ícones das áreas. Eles já foram desenhados em SVG.
 
@@ -88,6 +88,40 @@ Wide minimal still life: a small antique bronze and brass balance scale placed o
 
 ```
 Seamless tileable texture of dark green-black honed marble, one continuous slab with no tiles and no grout lines, very faint thin warm veining in aged gold, extremely subtle and low contrast, matte surface, perfectly even flat lighting, no vignette, no shadows, no objects, top-down flat scan
+```
+
+---
+
+## 7. O escritório: porta entreaberta (substitui a colunata, prioridade)
+
+**Onde entra:** a primeira foto depois do topo, na seção "O escritório". No computador ela aparece como um quadro alto; no celular, como uma faixa larga (16:9). Por isso o assunto precisa ficar **no centro**, com folga em volta.
+**Dimensões:** 1024×1024 (quadrado).
+**Referência de estilo:** `area-civil.webp` e `essencia-sala.webp` (Style Reference, força média), para manter a mesma luz baixa e a mesma madeira de nogueira.
+
+**Por quê:** colunas, balanças e martelos são as imagens de todo escritório. Uma porta entreaberta com luz quente fala do primeiro passo: entrar para conversar.
+
+```
+Quiet interior still life: a heavy dark walnut door left slightly ajar in a dim study, a narrow vertical blade of warm golden lamplight spilling through the gap onto a dark wooden floor, deep green-black walls (#111310), aged brass door handle catching the light, subject centered with generous empty space around it, low-key editorial photography, soft film grain, calm and private atmosphere, no people, no text, no letters, no logos, no columns, no scales of justice
+```
+
+Se a porta não convencer, uma alternativa no mesmo espírito:
+
+```
+Quiet still life on a dark walnut desk: a single brass desk lamp switched on, casting a warm pool of light over a closed leather notebook and a fountain pen, the rest of the room falling into deep green-black shadow (#111310), subject centered with empty space around it, low-key editorial photography, soft film grain, no people, no text, no letters, no logos
+```
+
+---
+
+## 8. Sala de conversa sem taças (substitui a atual)
+
+**Onde entra:** "Nossa essência", abaixo do botão. Proporção **4:3**.
+**Dimensões:** 1024×768.
+**Referência de estilo:** a própria `essencia-sala.webp` como **Content Reference** (força baixa a média), para manter as poltronas, a janela e a luminária, trocando só o que está na mesa.
+
+**Por quê:** taças de vinho sugerem bar ou encontro social. Para quem chega com um divórcio ou um inventário, a mesa deve sugerir conversa séria: água e um caderno.
+
+```
+A calm consultation corner in a dark wood-paneled study: two worn brown leather armchairs facing each other, a small round dark walnut side table between them holding a glass water carafe, two plain water glasses and a closed notebook, a floor lamp with a warm fabric shade switched on, soft daylight through a sheer curtain on the left, deep green-black walls (#111310), low-key editorial interior photography, soft film grain, no people, no text, no wine, no alcohol, no logos
 ```
 
 ---

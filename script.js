@@ -20,7 +20,7 @@ document.addEventListener('keydown', (event) => {
     menuButton.focus();
   }
 });
-window.matchMedia('(min-width: 701px)').addEventListener('change', closeMenu);
+window.matchMedia('(min-width: 961px)').addEventListener('change', closeMenu);
 document.querySelector('#year').textContent = new Date().getFullYear();
 
 // Sticky header: hides while scrolling down so it doesn't cover the reading, comes back on any scroll up.

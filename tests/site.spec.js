@@ -267,3 +267,22 @@ test('pop-up bloqueado transforma o link no botão principal', async ({ page }) 
     /button-outline/,
   );
 });
+
+for (const width of [768, 834, 960]) {
+  test(`cabeçalho usa o menu sanduíche no tablet (${width}px)`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 1024 });
+    await page.goto('/');
+    await expect(page.locator('.menu-toggle')).toBeVisible();
+    await expect(page.getByRole('navigation')).toBeHidden();
+    const header = await page.locator('.header').boundingBox();
+    expect(header.height).toBeLessThanOrEqual(111);
+  });
+}
+
+test('seção do responsável traz só campos a preencher, sem dados inventados', async ({ page }) => {
+  await page.goto('/');
+  const section = page.locator('#responsavel');
+  await expect(section.getByRole('heading', { level: 2 })).toContainText('Quem conduz o seu caso');
+  await expect(section).toContainText('[Nome do advogado responsável]');
+  await expect(section).toContainText('OAB/[UF] nº [número]');
+});

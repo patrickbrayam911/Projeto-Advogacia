@@ -467,6 +467,45 @@ h2 {
   font-size: 18px;
 }
 
+/* ── Quem conduz o seu caso (#responsavel) ── */
+.lawyer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 100px;
+  align-items: center;
+  border-top: 1px solid var(--line);
+}
+.lawyer-intro {
+  margin: 0;
+  max-width: 26em;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+.lawyer-profile {
+  padding-block: 32px;
+  border-block: 1px solid var(--gold-faint);
+}
+.lawyer-name {
+  margin-bottom: 8px;
+  font-family: var(--serif);
+  font-size: 34px;
+  line-height: 1.2;
+  color: var(--white);
+}
+.lawyer-meta {
+  margin-bottom: 20px;
+  font-size: 14px;
+  color: var(--bronze-soft);
+}
+.lawyer-bio {
+  margin: 0;
+  max-width: 34em;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
 /* ── Áreas de atuação (#atuacao) ── */
 .practice {
   border-top: 1px solid var(--line);
@@ -964,7 +1003,8 @@ footer {
     padding: 75px 30px;
   }
   .about,
-  .essence {
+  .essence,
+  .lawyer {
     gap: 45px;
   }
   h2 {
@@ -989,27 +1029,8 @@ footer {
   }
 }
 
-/* ── Celular (≤700px) ── */
-@media (max-width: 700px) {
-  html {
-    scroll-padding-top: 96px;
-  }
-  .header {
-    height: 86px;
-    padding-inline: 24px;
-  }
-  .brand {
-    font-size: 24px;
-    letter-spacing: 4px;
-    gap: 10px;
-  }
-  .brand-symbol {
-    font-size: 42px;
-  }
-  .brand small {
-    font-size: 11px;
-    letter-spacing: 0.04em;
-  }
+/* ── Menu sanduíche (≤960px): abaixo disso os links não cabem numa linha ao lado da marca ── */
+@media (max-width: 960px) {
   .header-contact {
     display: none;
   }
@@ -1035,7 +1056,7 @@ footer {
   nav {
     display: none;
     position: absolute;
-    top: 85px;
+    top: 100%;
     left: 0;
     right: 0;
     background: var(--stone-raised);
@@ -1053,6 +1074,29 @@ footer {
     margin-top: 8px;
     border-top: 1px solid var(--line);
     padding-top: 19px;
+  }
+}
+
+/* ── Celular (≤700px) ── */
+@media (max-width: 700px) {
+  html {
+    scroll-padding-top: 96px;
+  }
+  .header {
+    height: 86px;
+    padding-inline: 24px;
+  }
+  .brand {
+    font-size: 24px;
+    letter-spacing: 4px;
+    gap: 10px;
+  }
+  .brand-symbol {
+    font-size: 42px;
+  }
+  .brand small {
+    font-size: 11px;
+    letter-spacing: 0.04em;
   }
   .hero {
     padding: 48px 24px 78px;
@@ -1094,7 +1138,8 @@ footer {
   .about,
   .essence,
   .faq,
-  .contact {
+  .contact,
+  .lawyer {
     grid-template-columns: 1fr;
     gap: 36px;
   }
