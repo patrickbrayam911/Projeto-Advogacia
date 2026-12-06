@@ -246,3 +246,42 @@ if (navSections.length && 'IntersectionObserver' in window) {
   );
   navSections.forEach((section) => sectionObserver.observe(section));
 }
+
+// Hero mark: its light loop pauses off screen, and on a fine pointer it leans a few degrees toward the cursor.
+const heroArt = document.querySelector('.hero-art');
+if (heroArt) {
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) =>
+      heroArt.classList.toggle('is-paused', !entry.isIntersecting),
+    ).observe(heroArt);
+  }
+  const canTilt = window.matchMedia(
+    '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)',
+  );
+  const hero = heroArt.closest('.hero');
+  const clamp = (value) => Math.max(-1, Math.min(1, value));
+  let pointer = null;
+  let frame = 0;
+  hero.addEventListener('pointermove', (event) => {
+    if (!canTilt.matches) return;
+    pointer = event;
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      const box = heroArt.getBoundingClientRect();
+      heroArt.classList.add('is-tilting');
+      heroArt.style.setProperty(
+        '--px',
+        clamp(((pointer.clientX - box.left) / box.width) * 2 - 1).toFixed(3),
+      );
+      heroArt.style.setProperty(
+        '--py',
+        clamp(((pointer.clientY - box.top) / box.height) * 2 - 1).toFixed(3),
+      );
+    });
+  });
+  hero.addEventListener('pointerleave', () => {
+    heroArt.style.setProperty('--px', '0');
+    heroArt.style.setProperty('--py', '0');
+  });
+}

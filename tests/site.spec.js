@@ -362,3 +362,21 @@ test('cabeçalho compacta ao fixar sem mover a página', async ({ page }) => {
   await page.mouse.wheel(0, -100);
   await expect.poll(async () => (await page.locator('.header').boundingBox()).height).toBe(76);
 });
+
+test('marca do hero anima a entrada e fica parada com movimento reduzido', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const animations = () =>
+    page.locator('.hero-art').evaluate((el) => el.getAnimations({ subtree: true }).length);
+  await expect.poll(animations).toBeGreaterThan(0);
+  await page.mouse.move(1200, 300);
+  await expect(page.locator('.hero-art')).toHaveClass(/is-tilting/);
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.reload();
+  await expect(page.locator('.hero-art')).toHaveClass(/is-visible/);
+  expect(await animations()).toBe(0);
+  await page.mouse.move(1200, 300);
+  await page.mouse.move(1100, 350);
+  await expect(page.locator('.hero-art')).not.toHaveClass(/is-tilting/);
+});

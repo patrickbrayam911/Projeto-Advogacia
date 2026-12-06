@@ -222,7 +222,7 @@ The system is flat and tonally layered. Surfaces separate by a step in stone lig
 ### Named Rules
 **The Lamplight Rule.** Depth is light, not lift. To make an area feel important, warm it with an off-center radial glow (≤20% alpha) or raise its stone one step. Don't add a box-shadow.
 
-**The Motion-as-State Rule.** Elevation changes only on interaction: buttons rise 2px and cards rise 6px on hover, over 0.2–0.25s. Nothing floats at rest.
+**The Motion-as-State Rule.** Elevation changes only on interaction: buttons rise 2px and cards rise 6px on hover, over 0.2–0.25s. Nothing floats at rest. The one authored exception is the hero's vértice mark (see Signature): an entrance where the two beams descend and meet, the vértice ignites and the halo opens (about 2s, once), then a slow lamplight sweep down the beams every 12s that pauses off screen, and on a fine pointer a lean of a few degrees toward the cursor. Under reduced motion the mark is simply there.
 
 ## Shapes
 
@@ -285,4 +285,4 @@ The hero's mark (`.vertex-mark`) is drawn from the wordmark, not from legal clip
 - **Don't** add drop shadows to cards, buttons, or panels; use the Lamplight Rule instead.
 - **Don't** bold the serif. Emphasis is bronze color, not weight.
 - **Don't** set running copy below 15px, functional text below 13px, or anything below 11px.
-- **Don't** add celebratory, flashy, or bouncy motion; transitions stay at 0.2–0.25s, and entrances are slow fades.
+- **Don't** add celebratory, flashy, or bouncy motion; transitions stay at 0.2–0.25s, and entrances are slow fades. The vértice mark's sequence is the only choreographed motion on the page; don't add a second one.

@@ -134,20 +134,73 @@
                 <stop offset=".5" stop-color="#6e5b38" />
                 <stop offset="1" stop-color="#c0a66e" />
               </linearGradient>
+              <linearGradient id="vm-sweep-light" x1="0" y1="0" x2="0" y2="1">
+                <stop stop-color="#fff3d2" stop-opacity="0" />
+                <stop offset=".5" stop-color="#fff3d2" stop-opacity=".42" />
+                <stop offset="1" stop-color="#fff3d2" stop-opacity="0" />
+              </linearGradient>
+              <clipPath id="vm-beams">
+                <path d="M96 100H148L306 516 300 530Z" />
+                <path d="M452 100H504L300 530 294 516Z" />
+              </clipPath>
               <filter id="shadow">
                 <feDropShadow dx="10" dy="20" stdDeviation="14" flood-opacity=".6" />
               </filter>
             </defs>
-            <path d="M330 600 300 530 270 600" stroke="#9d8552" stroke-opacity=".35" />
-            <path d="M170 610H430" stroke="#9d8552" stroke-opacity=".3" />
+            <path
+              class="vm-guide"
+              d="M330 600 300 530 270 600"
+              stroke="#9d8552"
+              stroke-opacity=".35"
+            />
+            <path class="vm-horizon" d="M170 610H430" stroke="#9d8552" stroke-opacity=".3" />
             <g filter="url(#shadow)">
-              <path d="M96 100H148L306 516 300 530Z" fill="url(#gold)" />
-              <path d="M452 100H504L300 530 294 516Z" fill="url(#gold-shade)" />
+              <path
+                class="vm-beam vm-beam-left"
+                d="M96 100H148L306 516 300 530Z"
+                fill="url(#gold)"
+              />
+              <path
+                class="vm-beam vm-beam-right"
+                d="M452 100H504L300 530 294 516Z"
+                fill="url(#gold-shade)"
+              />
             </g>
-            <path d="M146 108 302 514" stroke="#f1dbab" stroke-opacity=".45" stroke-width="1.5" />
-            <path d="M434 100 268 505" stroke="url(#gold)" stroke-width="2" stroke-opacity=".8" />
-            <circle cx="300" cy="530" r="17" stroke="#baa16d" stroke-opacity=".45" />
-            <circle cx="300" cy="530" r="5" fill="#f1dbab" />
+            <g clip-path="url(#vm-beams)">
+              <rect
+                class="vm-sweep"
+                x="80"
+                y="-160"
+                width="440"
+                height="160"
+                fill="url(#vm-sweep-light)"
+              />
+            </g>
+            <path
+              class="vm-stroke vm-stroke-left"
+              pathLength="1"
+              d="M146 108 302 514"
+              stroke="#f1dbab"
+              stroke-opacity=".45"
+              stroke-width="1.5"
+            />
+            <path
+              class="vm-stroke vm-stroke-right"
+              pathLength="1"
+              d="M434 100 268 505"
+              stroke="url(#gold)"
+              stroke-width="2"
+              stroke-opacity=".8"
+            />
+            <circle
+              class="vm-ring"
+              cx="300"
+              cy="530"
+              r="17"
+              stroke="#baa16d"
+              stroke-opacity=".45"
+            />
+            <circle class="vm-dot" cx="300" cy="530" r="5" fill="#f1dbab" />
           </svg>
         </div>
         <a class="scroll-link" href="#escritorio">
