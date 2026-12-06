@@ -101,7 +101,9 @@ test('card de área preenche o assunto no formulário', async ({ page }) => {
   await expect(page.getByLabel('Sobre qual assunto')).toHaveValue('Família e Sucessões');
   await expect(page.locator('#contact-form')).toBeFocused();
   await expect(page.getByLabel('Como podemos chamar você?')).not.toBeFocused();
-  await expect(page.getByRole('status')).toContainText('Assunto selecionado: Família e Sucessões');
+  await expect(page.getByLabel('Sobre qual assunto')).toHaveAccessibleDescription(
+    /Assunto preenchido pelo card de Família e Sucessões/,
+  );
   await expect(
     page
       .locator('.practice-card', { hasText: 'Família e Sucessões' })
@@ -330,4 +332,33 @@ test('barra de contato aparece no meio da página no celular e some no contato',
   await expect(bar).toHaveClass(/is-visible/);
   await page.locator('#contact-form').scrollIntoViewIfNeeded();
   await expect(bar).not.toHaveClass(/is-visible/);
+});
+
+test('menu destaca a seção em vista e fecha ao tocar fora', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  await page.locator('#duvidas').scrollIntoViewIfNeeded();
+  await expect(page.getByRole('navigation').getByRole('link', { name: 'Dúvidas' })).toHaveAttribute(
+    'aria-current',
+    'true',
+  );
+  await page.setViewportSize({ width: 390, height: 844 });
+  const toggle = page.locator('.menu-toggle');
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await page.mouse.click(200, 700);
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+});
+
+test('cabeçalho compacta ao fixar sem mover a página', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const top = () => page.locator('#inicio').evaluate((el) => el.offsetTop);
+  const before = await top();
+  await page.mouse.wheel(0, 400);
+  await expect(page.locator('.header')).toHaveClass(/is-stuck/);
+  expect(await top()).toBe(before);
+  await page.mouse.wheel(0, -100);
+  await expect.poll(async () => (await page.locator('.header').boundingBox()).height).toBe(76);
 });

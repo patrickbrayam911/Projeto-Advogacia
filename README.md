@@ -15,6 +15,7 @@ npm test               # testes Playwright (sobe o próprio servidor na porta 51
 npm run build          # gera dist/
 npm run preview        # serve o build
 npm run format         # formata com Prettier (o CI roda format:check)
+npm run verificar:publicacao  # antes de publicar: falha se sobrar campo de modelo
 ```
 
 Na primeira vez, instale o navegador dos testes com `npx playwright install chromium`.
@@ -40,6 +41,8 @@ Na primeira vez, instale o navegador dos testes com `npx playwright install chro
 4. **Nome e textos:** o nome está no `<title>`, nas metas `og:*` e `description`, no cabeçalho e no rodapé.
 5. **Compartilhamento:** ao publicar, troque `og:image` por uma URL absoluta (`https://seu-dominio/images/og-vertice.jpg`) e acrescente `og:url`. O WhatsApp não mostra a prévia com caminho relativo.
 6. **Imagens:** gere as imagens, guarde os originais em `design/imagens-originais/` (pasta ignorada pelo git) e salve versões WebP otimizadas em `public/images/`. O projeto usa o [`sharp`](https://sharp.pixelplumbing.com/), já instalado, para a conversão.
+
+Antes de publicar, rode `npm run verificar:publicacao`. Ele lista e reprova qualquer campo de modelo que tenha sobrado: textos entre colchetes, o número de WhatsApp de exemplo, o telefone e o domínio fictícios e a `og:image` relativa.
 
 ### Regras que o conteúdo precisa respeitar
 

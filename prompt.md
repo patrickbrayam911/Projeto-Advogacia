@@ -9,13 +9,15 @@ Todas as imagens necessárias já foram geradas e estão no site, em `public/ima
 | # | Imagem | Situação |
 |---|---|---|
 | 1 | Balança (topo da página) | Gerada, mas não usada: o topo agora tem a marca "vértice" em SVG |
-| 2 | Colunata ("O escritório") | ⚠️ No site, mas a crítica apontou colunas como clichê. **Gerar o 7** para substituir |
+| 2 | Colunata ("O escritório") | Substituída pelo 7 |
 | 3a / 3b / 3c | Cards Civil, Família e Empresarial | ✅ No site (`area-*.webp`) |
-| 4 | Sala de conversa ("Nossa essência") | ⚠️ No site, mas as taças de vinho destoam da sobriedade. **Gerar o 8** para substituir |
+| 4 | Sala de conversa ("Nossa essência") | Substituída pelo 8 |
+| 7 | Porta entreaberta ("O escritório") | ✅ No site (`escritorio-porta.webp`) |
+| 8 | Sala de conversa com água ("Como atuamos") | ✅ No site (`essencia-sala-agua.webp`, recortada em 16:9) |
 | 5 | Textura de fundo (contato) | ✅ No site, desfocada e bem apagada. Refazer só se quiser uma versão sem rejuntes |
 | 6 | Imagem de compartilhamento | ✅ Pronta (`og-vertice.jpg`, 1200×630, nome e slogan aplicados com as fontes do site) |
 
-**Para gerar agora: 7 e 8.** Os demais prompts ficam como referência, para refazer ou criar variações.
+Os prompts ficam como referência, para refazer ou criar variações.
 
 **Não precisa gerar:** favicon, ícone do iPhone e ícones das áreas. Eles já foram desenhados em SVG.
 
@@ -96,7 +98,7 @@ Seamless tileable texture of dark green-black honed marble, one continuous slab 
 
 **Onde entra:** a primeira foto depois do topo, na seção "O escritório". No computador ela aparece como um quadro alto; no celular, como uma faixa larga (16:9). Por isso o assunto precisa ficar **no centro**, com folga em volta.
 **Dimensões:** 1024×1024 (quadrado).
-**Referência de estilo:** `area-civil.webp` e `essencia-sala.webp` (Style Reference, força média), para manter a mesma luz baixa e a mesma madeira de nogueira.
+**Referência de estilo:** `area-civil.webp` e `essencia-sala-agua.webp` (Style Reference, força média), para manter a mesma luz baixa e a mesma madeira de nogueira.
 
 **Por quê:** colunas, balanças e martelos são as imagens de todo escritório. Uma porta entreaberta com luz quente fala do primeiro passo: entrar para conversar.
 
@@ -116,7 +118,7 @@ Quiet still life on a dark walnut desk: a single brass desk lamp switched on, ca
 
 **Onde entra:** "Nossa essência", abaixo do botão. Proporção **4:3**.
 **Dimensões:** 1024×768.
-**Referência de estilo:** a própria `essencia-sala.webp` como **Content Reference** (força baixa a média), para manter as poltronas, a janela e a luminária, trocando só o que está na mesa.
+**Referência de estilo:** a antiga sala de conversa (a dos originais) como **Content Reference** (força baixa a média), para manter as poltronas, a janela e a luminária, trocando só o que está na mesa.
 
 **Por quê:** taças de vinho sugerem bar ou encontro social. Para quem chega com um divórcio ou um inventário, a mesa deve sugerir conversa séria: água e um caderno.
 

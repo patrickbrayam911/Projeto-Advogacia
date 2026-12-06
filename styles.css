@@ -250,6 +250,9 @@ nav a:hover,
 .text-link:hover {
   color: var(--gold);
 }
+nav a[aria-current] {
+  color: var(--gold);
+}
 .text-link {
   min-height: 44px;
 }
@@ -377,8 +380,8 @@ em {
   position: absolute;
   left: 7%;
   bottom: 35px;
-  font-size: 11px;
-  letter-spacing: 0.18em;
+  font-size: 13px;
+  letter-spacing: 0.14em;
   color: var(--muted);
   display: flex;
   align-items: center;
@@ -653,6 +656,7 @@ h2 {
   padding-top: 0;
 }
 .principles article > span {
+  flex: 0 0 2.2ch;
   color: var(--gold);
   font-size: 12px;
   padding-top: 9px;
@@ -670,6 +674,18 @@ h2 {
 }
 
 /* ── Dúvidas (#duvidas) ── */
+.faq-heading {
+  position: sticky;
+  top: 140px;
+  align-self: start;
+}
+.faq-nudge {
+  margin: 0 0 4px;
+  max-width: 24em;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--muted);
+}
 .faq {
   border-top: 1px solid var(--line);
   display: grid;
@@ -779,7 +795,7 @@ h2 {
   margin: 0;
   font-size: 15px;
   color: var(--ivory-soft);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 /* ── Formulário ── */
@@ -813,6 +829,12 @@ textarea {
 }
 select {
   color-scheme: dark;
+}
+select:has(option[value='']:checked) {
+  color: var(--dim);
+}
+select option {
+  color: var(--white);
 }
 textarea {
   resize: vertical;
@@ -943,7 +965,7 @@ footer {
   border-top: 1px solid var(--line);
   padding-top: 22px;
   color: var(--dim);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.7;
 }
 .footer-bottom p {
@@ -999,6 +1021,21 @@ footer {
   padding-top: 24px;
   border-top: 1px solid var(--line);
   font-size: 14px;
+}
+
+/* ── Cabeçalho compacto quando fixo (desktop): a margem compensa a altura, então a página não salta ── */
+@media (min-width: 961px) {
+  .header {
+    transition:
+      transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 0.35s,
+      height 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+      margin-bottom 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .header.is-stuck {
+    height: 76px;
+    margin-bottom: 34px;
+  }
 }
 
 /* ── Barra de contato no celular (script.js mostra quando o hero sai da tela) ── */
@@ -1208,7 +1245,7 @@ footer {
     font-size: 16px;
   }
   .hero-art {
-    min-height: 350px;
+    min-height: 250px;
     margin-top: 22px;
     max-width: 460px;
     width: 100%;
@@ -1246,6 +1283,13 @@ footer {
   }
   .contact-details {
     margin-top: 0;
+  }
+  .contact-details div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .faq-heading {
+    position: static;
   }
   .mobile-cta {
     display: flex;
@@ -1314,7 +1358,7 @@ footer {
   .footer-bottom {
     flex-direction: column;
     gap: 10px;
-    font-size: 12px;
+    font-size: 13px;
   }
   .back-top span {
     margin-left: 8px;

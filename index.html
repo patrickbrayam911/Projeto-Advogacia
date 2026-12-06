@@ -160,8 +160,8 @@
         <div class="about-visual reveal">
           <img
             class="about-photo"
-            src="/images/escritorio-colunas.webp"
-            alt="Colunata clássica de pedra na luz baixa do entardecer"
+            src="/images/escritorio-porta.webp"
+            alt="Porta de madeira escura entreaberta, com uma faixa de luz quente passando pela fresta"
             width="1024"
             height="1024"
             loading="lazy"
@@ -250,7 +250,6 @@
                   <path d="m19.6 26.2-.9 3 2.3-1 2.3 1-.9-3" />
                 </svg>
               </span>
-              <span class="card-index">01</span>
             </span>
             <h3>Direito Civil</h3>
             <p>
@@ -281,7 +280,6 @@
                   />
                 </svg>
               </span>
-              <span class="card-index">02</span>
             </span>
             <h3>Família e Sucessões</h3>
             <p>
@@ -312,7 +310,6 @@
                   <path d="M22 17h0M22 21h0" />
                 </svg>
               </span>
-              <span class="card-index">03</span>
             </span>
             <h3>Direito Empresarial</h3>
             <p>
@@ -344,10 +341,10 @@
           </a>
           <img
             class="essence-photo"
-            src="/images/essencia-sala.webp"
-            alt="Canto de conversa com duas poltronas de couro, luminária acesa e luz suave da janela"
+            src="/images/essencia-sala-agua.webp"
+            alt="Canto de conversa com duas poltronas de couro, uma mesa com jarra d'água e um caderno, e a luminária acesa"
             width="1024"
-            height="768"
+            height="576"
             loading="lazy"
             decoding="async"
           />
@@ -387,12 +384,17 @@
       </section>
 
       <section class="faq section" id="duvidas">
-        <div>
+        <div class="faq-heading">
           <h2>
-            O primeiro passo
+            Perguntas antes da primeira conversa.
             <br />
-            <em>pode ser mais simples.</em>
+            <em>Respostas diretas.</em>
           </h2>
+          <p class="faq-nudge">Não encontrou a sua dúvida? Pergunte no primeiro contato.</p>
+          <a class="text-link" href="#contato">
+            Conversar com o escritório
+            <span aria-hidden="true">↓</span>
+          </a>
         </div>
         <div class="faq-list">
           <details>
@@ -454,11 +456,11 @@
               O que acontece com os dados que eu escrevo no formulário?
               <span aria-hidden="true">+</span>
             </summary>
+            <!-- prettier-ignore -->
             <p>
               Nada fica neste site. O formulário apenas monta a mensagem no seu navegador e abre o
               WhatsApp para você revisar e enviar. Os detalhes estão na
-              <a class="inline-link" href="/privacidade.html">política de privacidade</a>
-              .
+              <a class="inline-link" href="/privacidade.html">política de privacidade</a>.
             </p>
           </details>
         </div>
@@ -509,6 +511,7 @@
             <option value="outro">Outro assunto</option>
           </select>
           <p class="field-error" id="area-error" hidden></p>
+          <p class="field-hint area-note" id="area-note" hidden></p>
           <label for="message">
             Uma breve descrição
             <span>(opcional)</span>

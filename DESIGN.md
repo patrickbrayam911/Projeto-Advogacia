@@ -19,6 +19,7 @@ colors:
   sage-dim: "#8d9182"
   ink-on-bronze: "#161912"
   hairline: "#ffffff15"
+  field-line: "#6b6e62"
 typography:
   display:
     fontFamily: "Cormorant Garamond, Georgia, serif"
@@ -153,7 +154,7 @@ A single-accent palette: dark green-black stones layered by a few lightness step
 - **Pedra Escura / Dark Stone**: the page ground and the text color on bronze surfaces (via Ink on Bronze).
 - **Stone Raised**: the contact section, the one full-bleed panel that marks the destination of the page. A blurred dark-marble photo sits under a ~84% Stone Raised veil: visible as soft material, never as a picture.
 - **Stone Card** (top to bottom gradient at 145°): practice cards, a barely perceptible slab.
-- **Stone Frame**: the frame behind the colonnade photograph in "O escritório".
+- **Stone Frame**: the frame behind the office photograph (a door ajar) in "O escritório".
 - **Warm Ivory**: headlines and primary text. Never pure white.
 - **Ivory Soft**: form labels and the pull quote.
 - **Ivory Dim**: navigation links and the labels of the contact details.
@@ -187,8 +188,8 @@ Every color above is a `:root` custom property in `styles.css`. Only glow, veil 
 - **Body Compact** (400, 15px, 1.7): card descriptions, principle text, FAQ answers, section-heading asides.
 - **UI** (400, 14px): nav, labels, text links, assurance lines, footer tagline.
 - **Note** (400, 13px, 1.6): form note, hero caption, card links, art caption, back-to-top.
-- **Label** (500, 12px, tabular numerals): index numbers on cards and principles.
-- **Caption** (400, 11px, tracking 0.14–0.18em, uppercase): purely decorative captions (scroll cue, vertical caption, visual tag, brand subline). Never essential information.
+- **Label** (500, 12px, tabular numerals): index numbers on the principles only (practice cards carry no ordinal: the areas are not a sequence).
+- **Caption** (400, 11px, tracking 0.14–0.18em, uppercase): purely decorative captions (brand subline). Never essential information.
 - **Action** (600, 14px, tracking 0.01em): button text, paired with an 18px arrow glyph at weight 400.
 
 Headings use `text-wrap: balance` and paragraphs use `text-wrap: pretty`. Body paragraphs carry no hard `<br>` breaks. Measure comes from `max-width` in `em`. Both families are self-hosted from `public/fonts/` (Cormorant Garamond 400 roman + italic; DM Sans variable 400–600) with `font-display: swap`, size-adjusted local fallbacks, and preloads for the two Latin files.
@@ -233,7 +234,7 @@ Contained and precise: square forms, one-pixel lines, minimal travel.
 
 ### Buttons
 - **Shape:** square corners (0px), 1px bronze border.
-- **Primary:** Scale Bronze fill and Ink on Bronze text, 11px/600, padded 18×23px. The label sits left and its direction arrow (↓ in-page, ↗ for WhatsApp) sits right, split by `space-between` with a 34px gap. Full width inside the form.
+- **Primary:** Scale Bronze fill and Ink on Bronze text, 14px/600, padded 18×23px. The label sits left and its direction arrow (↓ in-page, ↗ for WhatsApp) sits right, split by `space-between` with a 34px gap. Full width inside the form.
 - **Hover / Focus:** the fill lightens to Scale Bronze Lit and the button lifts 2px over 0.2s. Focus shows a 2px bronze outline offset 6px.
 - **Outline:** transparent fill with the same bronze border and Bronze Text. Hover adds a ~8% bronze wash.
 - **Text link:** bronze 14px text with a trailing 18px direction arrow and a 30px gap, no underline.
@@ -248,16 +249,16 @@ Contained and precise: square forms, one-pixel lines, minimal travel.
 
 ### Inputs / Fields
 - **Style:** 1px white-12% border, Dark Stone at ~53% alpha behind, square corners, 13×15px padding, 16px text. Labels sit above in Ivory Soft. Optional hints are in Sage Muted.
-- **Focus:** the border turns Scale Bronze, with no glow and no outline.
+- **Focus:** the border turns Scale Bronze and a 1px inset Scale Bronze ring doubles it, with no outer glow and no outline. Invalid fields switch to a dashed Bronze Lit border, and their error line starts with a bold "Atenção:".
 - **Select:** uses `color-scheme: dark` so the native dropdown matches.
 - **Status:** an `aria-live` line in bronze below the button. If the WhatsApp tab cannot open, a bronze text link to the same conversation appears beneath it.
 
 ### Navigation
-- **Desktop:** a 110px header with a hairline base. The wordmark sits left: a serif "VÉRTICE" with 5px tracking, a bronze "V" crossed by a slanted rule, and a tiny tracked sans subline. Links are 11px in Ivory Soft and turn bronze on hover. The CTA on the right is underlined with a bronze hairline.
-- **Mobile:** an 86px header. A square toggle with a bronze-tinted border opens a full-width stone panel with stacked links. It closes on Escape and on link click.
+- **Desktop:** a 110px header with a hairline base. The wordmark sits left: a serif "VÉRTICE" with 5px tracking, a bronze "V" crossed by a slanted rule, and a tiny tracked sans subline. Links are 14px in Ivory Dim and turn bronze on hover; the link of the section in view carries `aria-current` and stays bronze. Once the page scrolls, the header sticks, compacts to 76px (a matching bottom margin keeps the page still), hides while scrolling down and returns on scroll up. The CTA on the right is underlined with a bronze hairline.
+- **Up to 960px:** the hamburger menu replaces the inline links (they no longer fit beside the wordmark). On phones the header is 86px. A square toggle with a bronze-tinted border opens a full-width stone panel with stacked links. It closes on Escape, on link click and on a tap outside it. On phones a fixed contact bar appears mid-page and steps away near the contact section and the footer.
 
 ### FAQ Accordion
-Native `<details>` rows divided by hairlines, with the question at 12px. A bronze "+" rotates 45° into "×" when open. Answers are muted body text.
+Native `<details>` rows divided by hairlines, with the question at 16px. On desktop the heading column is sticky and ends with a quiet line and a link to the form. A bronze "+" rotates 45° into "×" when open. Answers are muted body text.
 
 ### Principles List
 Rows divided by hairlines. A tiny bronze index ("01") sits left of a serif title and muted body.

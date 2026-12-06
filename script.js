@@ -11,6 +11,11 @@ menuButton.addEventListener('click', () => {
   menuButton.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
   navigation.classList.toggle('is-open', open);
 });
+// A tap outside the open menu closes it, as on any native sheet.
+document.addEventListener('pointerdown', (event) => {
+  if (menuButton.getAttribute('aria-expanded') !== 'true') return;
+  if (!navigation.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
+});
 navigation.addEventListener('click', (event) => {
   if (event.target.closest('a')) closeMenu();
 });
@@ -120,14 +125,24 @@ function setupContactForm(form) {
     const error = form.querySelector(`#${field.id}-error`);
     error.textContent = message;
     error.hidden = !message;
-    if (message) {
-      field.setAttribute('aria-invalid', 'true');
-      field.setAttribute('aria-describedby', error.id);
-    } else {
-      field.removeAttribute('aria-invalid');
-      field.removeAttribute('aria-describedby');
-    }
+    if (message) field.setAttribute('aria-invalid', 'true');
+    else field.removeAttribute('aria-invalid');
+    describe(field);
   }
+  // A field is described by whichever of its hint and error are showing.
+  function describe(field) {
+    const ids = [`${field.id}-note`, `${field.id}-error`].filter((id) => {
+      const element = form.querySelector(`#${id}`);
+      return element && !element.hidden;
+    });
+    if (ids.length) field.setAttribute('aria-describedby', ids.join(' '));
+    else field.removeAttribute('aria-describedby');
+  }
+  const areaNote = form.querySelector('#area-note');
+  areaSelect.addEventListener('change', () => {
+    areaNote.hidden = true;
+    describe(areaSelect);
+  });
   for (const { field, valid } of checks) {
     const clear = () => {
       if (valid()) setError(field, '');
@@ -147,7 +162,9 @@ function setupContactForm(form) {
       history.pushState(null, '', '#contato');
       form.scrollIntoView({ block: 'start' });
       form.focus({ preventScroll: true });
-      status.textContent = `Assunto selecionado: ${card.dataset.area}. Agora é só dizer como podemos chamar você.`;
+      areaNote.textContent = `Assunto preenchido pelo card de ${card.dataset.area}. Você pode trocar, se quiser.`;
+      areaNote.hidden = false;
+      describe(areaSelect);
     });
   });
 
@@ -157,8 +174,10 @@ function setupContactForm(form) {
     submitButton.classList.toggle('button-outline', blocked);
   }
 
+  let lastOpen = 0;
   form.addEventListener('submit', (event) => {
     event.preventDefault();
+    if (Date.now() - lastOpen < 1500) return;
     let firstInvalid = null;
     for (const { field, valid, message } of checks) {
       const ok = valid();
@@ -181,6 +200,7 @@ function setupContactForm(form) {
     fallbackLink.href = url;
     const opened = window.open(url, '_blank');
     if (opened) {
+      lastOpen = Date.now();
       opened.opener = null;
       showFallback(false);
       status.textContent = `Abrimos o WhatsApp com a sua mensagem pronta. Revise e envie; o escritório responde ${form.dataset.responseTime}.`;
@@ -206,4 +226,23 @@ if (mobileCta && 'IntersectionObserver' in window) {
     onScreen.set(element, true);
     ctaObserver.observe(element);
   }
+}
+
+// The nav marks the section in view (aria-current), so a long single page always says where you are.
+const navLinks = [...navigation.querySelectorAll('a[href^="#"]')];
+const navSections = navLinks.map((link) => document.querySelector(link.hash)).filter(Boolean);
+if (navSections.length && 'IntersectionObserver' in window) {
+  const sectionObserver = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        for (const link of navLinks) {
+          if (link.hash === `#${entry.target.id}`) link.setAttribute('aria-current', 'true');
+          else link.removeAttribute('aria-current');
+        }
+      }
+    },
+    { rootMargin: '-45% 0px -50% 0px' },
+  );
+  navSections.forEach((section) => sectionObserver.observe(section));
 }
