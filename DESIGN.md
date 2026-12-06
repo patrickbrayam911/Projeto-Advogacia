@@ -159,10 +159,11 @@ A single-accent palette: dark green-black stones layered by a few lightness step
 - **Ivory Dim**: navigation links and the labels of the contact details.
 - **Sage Muted**: body paragraphs, descriptions, secondary copy.
 - **Sage Dim**: placeholders, footer fine print, card index numbers (≥4.5:1 on cards).
-- **Bronze Pale / Bronze Dim**: the header contact link and wordmark caption (pale), and the vertical hero caption (dim).
+- **Bronze Pale / Bronze Dim**: the header contact link and wordmark caption (pale), and other low-key captions (dim).
 
 Every color above is a `:root` custom property in `styles.css`. Only glow, veil and wash effect values stay literal.
 - **Hairline**: every divider and resting border (white at ~8% alpha).
+- **Field Line** (`--field-line`, #6b6e62): the resting border of inputs, select and textarea. It holds 3:1 against the contact panel (WCAG 1.4.11), so the field edge never disappears on the texture.
 
 ### Named Rules
 **The Single Lamp Rule.** Scale Bronze is the only chromatic color. It marks emphasis and action and covers well under 10% of any viewport. If a second accent seems necessary, use a bronze tint or a tonal stone step instead.
@@ -232,10 +233,10 @@ Contained and precise: square forms, one-pixel lines, minimal travel.
 
 ### Buttons
 - **Shape:** square corners (0px), 1px bronze border.
-- **Primary:** Scale Bronze fill and Ink on Bronze text, 11px/600, padded 18×23px. The label sits left and a ↗ arrow sits right, split by `space-between` with a 34px gap. Full width inside the form.
+- **Primary:** Scale Bronze fill and Ink on Bronze text, 11px/600, padded 18×23px. The label sits left and its direction arrow (↓ in-page, ↗ for WhatsApp) sits right, split by `space-between` with a 34px gap. Full width inside the form.
 - **Hover / Focus:** the fill lightens to Scale Bronze Lit and the button lifts 2px over 0.2s. Focus shows a 2px bronze outline offset 6px.
 - **Outline:** transparent fill with the same bronze border and Bronze Text. Hover adds a ~8% bronze wash.
-- **Text link:** bronze 10px text with a trailing 18px ↗ and a 30px gap, no underline.
+- **Text link:** bronze 14px text with a trailing 18px direction arrow and a 30px gap, no underline.
 
 ### Cards / Containers
 - **Corner Style:** square.
@@ -273,7 +274,7 @@ The hero's mark (`.vertex-mark`) is drawn from the wordmark, not from legal clip
 - **Do** use square corners on every UI element.
 - **Do** open each section directly with its headline; there are no eyebrows or kickers above headings.
 - **Do** draw icons as inline SVG line art in the card-icon style; typographic glyphs are reserved for ornament.
-- **Do** pair actions with arrow glyphs (↗, ↓, ↑) set larger and lighter than their labels.
+- **Do** pair actions with arrow glyphs set larger and lighter than their labels, and let the glyph say where the action goes: ↓ further down the page, ↑ back to the top, ← back to the site, → to another page, ↗ only when leaving the site (WhatsApp).
 - **Do** keep imagery and illustrations low-key: dark ground, a single warm light, bronze highlights. Photographs are still lifes and empty interiors on dark walnut and stone, with no people. Card photos share the same desk, light and angle. Sources live in `design/imagens-originais/`, and served WebP files live in `public/images/`.
 - **Do** honor `prefers-reduced-motion`: content must be visible without animation.
 

@@ -70,12 +70,13 @@
       <nav id="navigation" aria-label="Navegação principal">
         <a href="#escritorio">O escritório</a>
         <a href="#atuacao">Áreas de atuação</a>
-        <a href="#diferenciais">Nossa essência</a>
+        <a href="#diferenciais">Como atuamos</a>
+        <a href="#duvidas">Dúvidas</a>
         <a class="nav-contact" href="#contato">Conversar com o escritório</a>
       </nav>
       <a class="header-contact" href="#contato">
         Conversar com o escritório
-        <span aria-hidden="true">↗</span>
+        <span aria-hidden="true">↓</span>
       </a>
     </header>
 
@@ -95,7 +96,7 @@
           </p>
           <a class="button" href="#contato">
             Conversar com o escritório
-            <span aria-hidden="true">↗</span>
+            <span aria-hidden="true">↓</span>
           </a>
         </div>
         <div class="hero-art reveal" aria-hidden="true">
@@ -169,9 +170,9 @@
         </div>
         <div class="about-text">
           <h2>
-            Mais que processos.
+            Antes de decidir,
             <br />
-            <em>Pessoas e histórias.</em>
+            <em>você entende o caminho.</em>
           </h2>
           <p>
             Por trás de cada questão jurídica, existe algo que merece cuidado: sua família, seu
@@ -183,16 +184,11 @@
             realidade.
           </p>
           <div class="about-note">
-            <span aria-hidden="true">“</span>
-            <p>
-              A confiança se constrói com presença,
-              <br />
-              transparência e compromisso.
-            </p>
+            <p>A primeira conversa serve para mapear possibilidades, riscos e próximos passos.</p>
           </div>
           <a class="text-link" href="#diferenciais">
             Conheça nossa forma de atuar
-            <span aria-hidden="true">↗</span>
+            <span aria-hidden="true">↓</span>
           </a>
         </div>
       </section>
@@ -223,12 +219,16 @@
         <div class="section-heading">
           <div>
             <h2>
-              Conhecimento que protege.
+              Três frentes de atuação.
               <br />
-              <em>Estratégia que direciona.</em>
+              <em>Para pessoas e empresas.</em>
             </h2>
           </div>
-          <p>Um olhar especializado para cada desafio. Conheça nossas frentes de atuação.</p>
+          <p>
+            Seu assunto não está entre elas? Escolha “Outro assunto”
+            <a class="inline-link" href="#contato">no formulário</a>
+            e conte brevemente o que precisa.
+          </p>
         </div>
         <div class="practice-grid">
           <a class="practice-card" href="#contato" data-area="Direito Civil">
@@ -259,7 +259,7 @@
             </p>
             <span class="card-link">
               Conversar sobre Direito Civil
-              <b aria-hidden="true">↗</b>
+              <b aria-hidden="true">↓</b>
             </span>
           </a>
           <a class="practice-card" href="#contato" data-area="Família e Sucessões">
@@ -290,7 +290,7 @@
             </p>
             <span class="card-link">
               Conversar sobre Família e Sucessões
-              <b aria-hidden="true">↗</b>
+              <b aria-hidden="true">↓</b>
             </span>
           </a>
           <a class="practice-card" href="#contato" data-area="Direito Empresarial">
@@ -321,7 +321,7 @@
             </p>
             <span class="card-link">
               Conversar sobre Direito Empresarial
-              <b aria-hidden="true">↗</b>
+              <b aria-hidden="true">↓</b>
             </span>
           </a>
         </div>
@@ -330,9 +330,9 @@
       <section class="essence section" id="diferenciais">
         <div>
           <h2>
-            A diferença está
+            Como conduzimos
             <br />
-            <em>em como cuidamos.</em>
+            <em>cada caso.</em>
           </h2>
           <p class="essence-intro">
             Da primeira conversa a cada próximo passo, você encontra uma atuação próxima e
@@ -340,7 +340,7 @@
           </p>
           <a class="button button-outline" href="#contato">
             Conversar com o escritório
-            <span aria-hidden="true">↗</span>
+            <span aria-hidden="true">↓</span>
           </a>
           <img
             class="essence-photo"
@@ -466,7 +466,7 @@
 
       <section class="contact section" id="contato">
         <div class="contact-copy">
-          <h2>
+          <h2 id="contato-titulo">
             Seu próximo passo
             <br />
             merece
@@ -480,36 +480,16 @@
             <span aria-hidden="true">◇</span>
             <span>Discrição, respeito e cuidado com a sua história.</span>
           </div>
-          <!-- Dados entre colchetes são campos a preencher pelo escritório. -->
-          <dl class="contact-details">
-            <div>
-              <dt>Endereço</dt>
-              <dd>[Rua, número, bairro · Cidade/UF]</dd>
-            </div>
-            <div>
-              <dt>Telefone</dt>
-              <dd><a class="inline-link" href="tel:+550000000000">[(00) 0000-0000]</a></dd>
-            </div>
-            <div>
-              <dt>E-mail</dt>
-              <dd>
-                <a class="inline-link" href="mailto:contato@seudominio.com.br">
-                  [contato@seudominio.com.br]
-                </a>
-              </dd>
-            </div>
-            <div>
-              <dt>Atendimento</dt>
-              <dd>Com hora marcada, presencial ou por videochamada</dd>
-            </div>
-            <div>
-              <dt>Retorno</dt>
-              <dd>[Prazo de resposta, por exemplo: até 1 dia útil]</dd>
-            </div>
-          </dl>
         </div>
         <!-- O número do WhatsApp aparece duas vezes: em data-whatsapp e no link do <noscript>. Troque os dois. O botão começa desabilitado e o script.js o habilita, para que nada seja enviado na URL antes de o JS carregar. -->
-        <form id="contact-form" data-whatsapp="5500000000000" tabindex="-1" novalidate>
+        <form
+          id="contact-form"
+          data-whatsapp="5500000000000"
+          data-response-time="[prazo de resposta, por exemplo: em até 1 dia útil]"
+          aria-labelledby="contato-titulo"
+          tabindex="-1"
+          novalidate
+        >
           <label for="name">Como podemos chamar você?</label>
           <input
             id="name"
@@ -544,10 +524,15 @@
             placeholder="Ex.: dúvida sobre o inventário de um familiar"
             aria-describedby="message-hint"
           ></textarea>
+          <div class="message-preview">
+            <p class="message-preview-label">Mensagem que será aberta no WhatsApp</p>
+            <p id="message-preview-text"></p>
+          </div>
           <button class="button" type="submit" disabled>
             Continuar no WhatsApp
             <span aria-hidden="true">↗</span>
           </button>
+          <p id="form-status" role="status" aria-live="polite"></p>
           <noscript>
             <p class="form-note">
               O formulário precisa de JavaScript. Você pode
@@ -561,7 +546,6 @@
             Você revisa e envia a mensagem no WhatsApp. Nenhum dado é armazenado neste site.
             <a class="inline-link" href="/privacidade.html">Política de privacidade</a>
           </p>
-          <p id="form-status" role="status" aria-live="polite"></p>
           <p id="whatsapp-fallback" hidden>
             <a class="button" target="_blank" rel="noopener">
               Abrir conversa no WhatsApp
@@ -569,7 +553,38 @@
             </a>
           </p>
         </form>
+        <!-- Dados entre colchetes são campos a preencher pelo escritório. -->
+        <dl class="contact-details">
+          <div>
+            <dt>Endereço</dt>
+            <dd>[Rua, número, bairro · Cidade/UF]</dd>
+          </div>
+          <div>
+            <dt>Telefone</dt>
+            <dd><a class="inline-link" href="tel:+550000000000">[(00) 0000-0000]</a></dd>
+          </div>
+          <div>
+            <dt>E-mail</dt>
+            <dd>
+              <a class="inline-link" href="mailto:contato@seudominio.com.br">
+                [contato@seudominio.com.br]
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt>Atendimento</dt>
+            <dd>Com hora marcada, presencial ou por videochamada</dd>
+          </div>
+          <div>
+            <dt>Retorno</dt>
+            <dd>[Prazo de resposta, por exemplo: até 1 dia útil]</dd>
+          </div>
+        </dl>
       </section>
+      <a class="mobile-cta" href="#contato" aria-hidden="true" tabindex="-1">
+        Conversar com o escritório
+        <span aria-hidden="true">↓</span>
+      </a>
     </main>
 
     <footer>

@@ -1,6 +1,11 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
+// The template ships with a placeholder number that switches the form to demo mode; flows that must reach
+// WhatsApp swap in a valid-looking number first.
+const useRealNumber = (page) =>
+  page.locator('#contact-form').evaluate((form) => (form.dataset.whatsapp = '5511999999999'));
+
 for (const width of [360, 390, 768, 1440]) {
   test(`layout e revelação em ${width}px`, async ({ page }) => {
     const errors = [];
@@ -48,6 +53,7 @@ test('FAQ e formulário abrem o WhatsApp com mensagem pronta', async ({ page }) 
     };
   });
   await page.goto('/');
+  await useRealNumber(page);
   await page.getByText('Como funciona o primeiro atendimento?').click();
   await expect(page.getByText('A conversa inicial permite', { exact: false })).toBeVisible();
   await page.getByLabel('Como podemos chamar você?').fill('Maria Teste');
@@ -68,6 +74,7 @@ test('pop-up bloqueado mostra link para o WhatsApp', async ({ page }) => {
     window.open = () => null;
   });
   await page.goto('/');
+  await useRealNumber(page);
   await page.getByLabel('Como podemos chamar você?').fill('Ana');
   await page.getByLabel('Sobre qual assunto').selectOption('Outro assunto');
   await page.getByRole('button', { name: 'Continuar no WhatsApp' }).click();
@@ -166,6 +173,7 @@ test('"Outro assunto" gera uma mensagem natural', async ({ page }) => {
     };
   });
   await page.goto('/');
+  await useRealNumber(page);
   await page.getByLabel('Como podemos chamar você?').fill('Ana');
   await page.getByLabel('Sobre qual assunto').selectOption('Outro assunto');
   await page.getByRole('button', { name: 'Continuar no WhatsApp' }).click();
@@ -239,7 +247,7 @@ test('formulário vazio mostra erros em português junto de cada campo', async (
   const name = page.getByLabel('Como podemos chamar você?');
   await expect(name).toBeFocused();
   await expect(name).toHaveAttribute('aria-invalid', 'true');
-  await expect(name).toHaveAccessibleDescription('Informe como podemos chamar você.');
+  await expect(name).toHaveAccessibleDescription('Atenção: Informe como podemos chamar você.');
   await expect(page.getByLabel('Sobre qual assunto')).toHaveAccessibleDescription(
     /Escolha um assunto/,
   );
@@ -257,6 +265,7 @@ test('pop-up bloqueado transforma o link no botão principal', async ({ page }) 
     window.open = () => null;
   });
   await page.goto('/');
+  await useRealNumber(page);
   await page.getByLabel('Como podemos chamar você?').fill('Ana');
   await page.getByLabel('Sobre qual assunto').selectOption('Direito Civil');
   await page.getByRole('button', { name: 'Continuar no WhatsApp' }).click();
@@ -285,4 +294,40 @@ test('seção do responsável traz só campos a preencher, sem dados inventados'
   await expect(section.getByRole('heading', { level: 2 })).toContainText('Quem conduz o seu caso');
   await expect(section).toContainText('[Nome do advogado responsável]');
   await expect(section).toContainText('OAB/[UF] nº [número]');
+});
+
+test('modo demonstração mostra a mensagem em vez de abrir um número inexistente', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    window.__opened = [];
+    window.open = (url) => {
+      window.__opened.push(url);
+      return {};
+    };
+  });
+  await page.goto('/');
+  const preview = page.locator('#message-preview-text');
+  await expect(preview).toContainText('Olá! Meu nome é [seu nome].');
+  await page.getByLabel('Como podemos chamar você?').fill('Maria');
+  await page.getByLabel('Sobre qual assunto').selectOption('Família e Sucessões');
+  await expect(preview).toHaveText(
+    'Olá! Meu nome é Maria. Gostaria de orientação sobre Família e Sucessões.',
+  );
+  await page.getByRole('button', { name: 'Continuar no WhatsApp' }).click();
+  await expect(page.getByRole('status')).toContainText('Modo demonstração');
+  expect(await page.evaluate(() => window.__opened.length)).toBe(0);
+});
+
+test('barra de contato aparece no meio da página no celular e some no contato', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const bar = page.locator('.mobile-cta');
+  await expect(bar).not.toHaveClass(/is-visible/);
+  await page.locator('#atuacao').scrollIntoViewIfNeeded();
+  await expect(bar).toHaveClass(/is-visible/);
+  await page.locator('#contact-form').scrollIntoViewIfNeeded();
+  await expect(bar).not.toHaveClass(/is-visible/);
 });

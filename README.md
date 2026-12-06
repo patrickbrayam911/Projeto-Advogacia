@@ -34,7 +34,7 @@ Na primeira vez, instale o navegador dos testes com `npx playwright install chro
 
 ## Adaptando para um escritório real
 
-1. **WhatsApp:** troque o número `5500000000000` (formato internacional, só dígitos) em **dois lugares** do `index.html`: o atributo `data-whatsapp` do `#contact-form` e o link dentro do `<noscript>` logo abaixo.
+1. **WhatsApp:** troque o número `5500000000000` (formato internacional, só dígitos) em **dois lugares** do `index.html`: o atributo `data-whatsapp` do `#contact-form` e o link dentro do `<noscript>` logo abaixo. Enquanto o número de exemplo estiver lá, o formulário fica em **modo demonstração**: mostra a mensagem pronta e não abre o WhatsApp. Troque também o `data-response-time` do formulário pelo prazo real de retorno, que aparece na mensagem de sucesso.
 2. **Áreas de atuação:** cada área aparece em dois pontos do `index.html`: no card (`data-area="…"` e o texto) e como `<option>` no `<select id="area">`. O valor de `data-area` precisa ser idêntico ao texto da opção, porque o card preenche o assunto no formulário.
 3. **Campos entre colchetes:** tudo que está `[assim]` é um dado a preencher pelo escritório: o advogado responsável na seção `#responsavel`, endereço, telefone, e-mail e prazo de retorno no contato, inscrição na OAB da sociedade e do responsável técnico no rodapé (exigência do Código de Ética, art. 44), e o contato do encarregado de dados e a data em `privacidade.html`. Revise também o texto da política de privacidade com quem cuida da LGPD no escritório.
 4. **Nome e textos:** o nome está no `<title>`, nas metas `og:*` e `description`, no cabeçalho e no rodapé.

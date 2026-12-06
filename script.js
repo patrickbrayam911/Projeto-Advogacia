@@ -74,6 +74,31 @@ function setupContactForm(form) {
   const status = form.querySelector('#form-status');
   const fallback = form.querySelector('#whatsapp-fallback');
   const fallbackLink = fallback.querySelector('a');
+  const messageInput = form.querySelector('#message');
+  const preview = form.querySelector('#message-preview-text');
+  // The template ships with this placeholder number. While it is in place the form runs in demo mode:
+  // it shows the prepared message instead of opening WhatsApp on a number that doesn't exist.
+  const PLACEHOLDER_NUMBER = '5500000000000';
+
+  function buildMessage() {
+    const name = nameInput.value.trim() || '[seu nome]';
+    const area = areaSelect.value;
+    const subject =
+      area === 'outro'
+        ? 'Gostaria de uma orientação jurídica.'
+        : `Gostaria de orientação sobre ${area || '[assunto]'}.`;
+    const details = messageInput.value.trim();
+    return `Olá! Meu nome é ${name}. ${subject}${details ? `\n\n${details}` : ''}`;
+  }
+  // A live preview, so nobody leaves the site without seeing exactly what will be sent.
+  function updatePreview() {
+    preview.textContent = buildMessage();
+  }
+  for (const field of [nameInput, areaSelect, messageInput]) {
+    field.addEventListener('input', updatePreview);
+    field.addEventListener('change', updatePreview);
+  }
+  updatePreview();
 
   // The submit button ships disabled so a form sent before this script runs can't leak name and message into the URL.
   submitButton.disabled = false;
@@ -118,6 +143,7 @@ function setupContactForm(form) {
       event.preventDefault();
       areaSelect.value = card.dataset.area;
       setError(areaSelect, '');
+      updatePreview();
       history.pushState(null, '', '#contato');
       form.scrollIntoView({ block: 'start' });
       form.focus({ preventScroll: true });
@@ -144,22 +170,20 @@ function setupContactForm(form) {
       firstInvalid.focus();
       return;
     }
-    const name = nameInput.value.trim();
-    const details = form.querySelector('#message').value.trim();
-    const area = areaSelect.value;
-    const subject =
-      area === 'outro'
-        ? 'Gostaria de uma orientação jurídica.'
-        : `Gostaria de orientação sobre ${area}.`;
-    const text = `Olá! Meu nome é ${name}. ${subject}${details ? `\n\n${details}` : ''}`;
+    const text = buildMessage();
+    if (form.dataset.whatsapp === PLACEHOLDER_NUMBER) {
+      showFallback(false);
+      status.textContent =
+        'Modo demonstração: este site ainda usa um número de exemplo, então o WhatsApp não foi aberto. Com o número do escritório, este botão abre a conversa com a mensagem acima.';
+      return;
+    }
     const url = `https://wa.me/${form.dataset.whatsapp}?text=${encodeURIComponent(text)}`;
     fallbackLink.href = url;
     const opened = window.open(url, '_blank');
     if (opened) {
       opened.opener = null;
       showFallback(false);
-      status.textContent =
-        'Abrimos o WhatsApp com a sua mensagem pronta. Revise e envie para falar com o escritório.';
+      status.textContent = `Abrimos o WhatsApp com a sua mensagem pronta. Revise e envie; o escritório responde ${form.dataset.responseTime}.`;
     } else {
       showFallback(true);
       status.textContent =
@@ -167,4 +191,19 @@ function setupContactForm(form) {
       fallbackLink.focus();
     }
   });
+}
+
+// Phones: a slim contact bar appears once the hero is gone, and steps away while the contact section or the
+// footer is on screen, so a long page never leaves the visitor without a way to reach the office.
+const mobileCta = document.querySelector('.mobile-cta');
+if (mobileCta && 'IntersectionObserver' in window) {
+  const onScreen = new Map();
+  const ctaObserver = new IntersectionObserver((entries) => {
+    for (const entry of entries) onScreen.set(entry.target, entry.isIntersecting);
+    mobileCta.classList.toggle('is-visible', ![...onScreen.values()].some(Boolean));
+  });
+  for (const element of document.querySelectorAll('.hero, #contato, footer')) {
+    onScreen.set(element, true);
+    ctaObserver.observe(element);
+  }
 }

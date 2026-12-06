@@ -97,6 +97,7 @@
   --gold-half: #baa16d80;
   --gold-faint: #baa16d22;
   --header-veil: #111310f0;
+  --field-line: #6b6e62;
   --serif: 'Cormorant Garamond', 'Cormorant Fallback', Georgia, serif;
   --sans: 'DM Sans', 'DM Sans Fallback', Arial, sans-serif;
 }
@@ -444,11 +445,6 @@ h2 {
   border-left: 1px solid var(--gold);
   padding-left: 20px;
 }
-.about-note > span {
-  font-family: var(--serif);
-  font-size: 40px;
-  color: var(--gold);
-}
 .about-note p {
   font-family: var(--serif);
   font-size: 23px;
@@ -642,7 +638,7 @@ h2 {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4/3;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
   margin-top: 56px;
   border: 1px solid var(--line);
@@ -720,7 +716,11 @@ h2 {
   max-width: none;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 100px;
+  grid-template-areas:
+    'copy form'
+    'details form';
+  grid-template-rows: auto 1fr;
+  gap: 0 100px;
   padding-inline: max(40px, calc((100vw - 1160px) / 2));
   background:
     radial-gradient(ellipse at 15% 10%, #41432a30, transparent 60%),
@@ -749,7 +749,15 @@ h2 {
   font-size: 14px;
   color: var(--muted);
 }
+.contact-copy {
+  grid-area: copy;
+}
+#contact-form {
+  grid-area: form;
+}
 .contact-details {
+  grid-area: details;
+  align-self: start;
   display: grid;
   gap: 16px;
   max-width: 26em;
@@ -792,7 +800,7 @@ label span {
 input,
 select,
 textarea {
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--field-line);
   background: #11140e88;
   border-radius: 0;
   padding: 13px 15px;
@@ -837,9 +845,35 @@ form:focus {
   line-height: 1.5;
   color: var(--bronze-pale);
 }
+/* O erro não depende só da cor: prefixo escrito e borda tracejada. */
+.field-error::before {
+  content: 'Atenção: ';
+  font-weight: 600;
+  color: var(--gold-lit);
+}
 input[aria-invalid='true'],
 select[aria-invalid='true'] {
   border-color: var(--gold-lit);
+  border-style: dashed;
+}
+.message-preview {
+  margin: -6px 0 22px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  background: #11140e66;
+}
+.message-preview-label {
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+#message-preview-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ivory-soft);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
 }
 form .button-outline {
   margin-top: 0;
@@ -854,7 +888,10 @@ form .button-outline {
   font-size: 14px;
   color: var(--gold);
   line-height: 1.7;
-  margin: 8px 0 0;
+  margin: 12px 0 0;
+}
+#form-status:empty {
+  display: none;
 }
 #whatsapp-fallback {
   margin: 12px 0 0;
@@ -943,6 +980,7 @@ footer {
 }
 .legal p,
 .legal li {
+  max-width: 68ch;
   color: var(--muted);
   line-height: 1.75;
 }
@@ -961,6 +999,65 @@ footer {
   padding-top: 24px;
   border-top: 1px solid var(--line);
   font-size: 14px;
+}
+
+/* ── Barra de contato no celular (script.js mostra quando o hero sai da tela) ── */
+.mobile-cta {
+  display: none;
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 4;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 20px;
+  background: var(--stone-raised);
+  border: 1px solid var(--gold-line);
+  color: var(--bronze-pale);
+  font-size: 14px;
+  transform: translateY(calc(100% + 40px));
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.mobile-cta.is-visible {
+  transform: none;
+}
+.mobile-cta span {
+  font-size: 18px;
+  color: var(--gold);
+}
+
+/* ── Cards no tablet (701–1000px): uma coluna, foto à esquerda ── */
+@media (min-width: 701px) and (max-width: 1000px) {
+  .practice-grid {
+    grid-template-columns: 1fr;
+  }
+  .practice-card {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: 28px;
+    align-content: start;
+  }
+  .card-photo {
+    grid-column: 1;
+    grid-row: 1 / span 4;
+    align-self: stretch;
+    width: calc(100% + var(--cpx));
+    height: auto;
+    aspect-ratio: auto;
+    margin: calc(-1 * var(--cpt)) 0 -22px calc(-1 * var(--cpx));
+    border-bottom: 0;
+    border-right: 1px solid var(--line);
+  }
+  .card-head,
+  .practice-card h3,
+  .practice-card p,
+  .card-link {
+    grid-column: 2;
+  }
+  .practice-card p {
+    min-height: 0;
+  }
 }
 
 /* ── Telas largas (≥1600px) ── */
@@ -1142,6 +1239,16 @@ footer {
   .lawyer {
     grid-template-columns: 1fr;
     gap: 36px;
+  }
+  .contact {
+    grid-template-areas: 'copy' 'form' 'details';
+    grid-template-rows: auto;
+  }
+  .contact-details {
+    margin-top: 0;
+  }
+  .mobile-cta {
+    display: flex;
   }
   .about-visual {
     height: auto;
