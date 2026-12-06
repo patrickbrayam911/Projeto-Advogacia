@@ -1382,7 +1382,7 @@ footer {
 }
 
 /* ── Marca vértice: o momento de entrada do hero ──
-   As duas lâminas descem e se encontram, o vértice acende e o halo se abre. Depois, a cada 12s, um brilho de
+   As duas lâminas descem e se encontram, o vértice acende e o halo se abre (cerca de 3s). Depois, a cada 12s, um brilho de
    lâmpada desce pelas lâminas até o vértice (pausa fora da tela). O estado sem animação é a marca pronta. */
 .vm-beam,
 .vm-guide,
@@ -1394,41 +1394,41 @@ footer {
 }
 .js .hero-art.is-visible .art-line {
   transform-origin: top;
-  animation: vm-grow 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: vm-grow 1.5s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 .js .hero-art.is-visible .vm-beam {
-  animation: vm-descend 1.2s cubic-bezier(0.7, 0, 0.2, 1) 0.2s both;
+  animation: vm-descend 1.8s cubic-bezier(0.7, 0, 0.2, 1) 0.3s both;
 }
 .js .hero-art.is-visible .vm-beam-right {
-  animation-delay: 0.38s;
+  animation-delay: 0.57s;
 }
 .js .hero-art.is-visible .vm-stroke {
   stroke-dasharray: 1;
-  animation: vm-draw 1.1s cubic-bezier(0.7, 0, 0.2, 1) 0.5s both;
+  animation: vm-draw 1.65s cubic-bezier(0.7, 0, 0.2, 1) 0.75s both;
 }
 .js .hero-art.is-visible .vm-stroke-right {
-  animation-delay: 0.66s;
+  animation-delay: 1s;
 }
 .js .hero-art.is-visible .vm-guide,
 .js .hero-art.is-visible .vm-horizon {
-  animation: vm-fade 0.8s ease-out 1.5s both;
+  animation: vm-fade 1.2s ease-out 2.25s both;
 }
 .js .hero-art.is-visible .vm-horizon {
   animation-name: vm-widen;
 }
 .js .hero-art.is-visible .vm-ring {
-  animation: vm-open 0.9s cubic-bezier(0.16, 1, 0.3, 1) 1.5s both;
+  animation: vm-open 1.35s cubic-bezier(0.16, 1, 0.3, 1) 2.25s both;
 }
 .js .hero-art.is-visible .vm-dot {
   animation:
-    vm-ignite 0.7s cubic-bezier(0.16, 1, 0.3, 1) 1.55s both,
-    vm-glint 12s ease-in-out 3.2s infinite;
+    vm-ignite 1s cubic-bezier(0.16, 1, 0.3, 1) 2.35s both,
+    vm-glint 12s ease-in-out 4.8s infinite;
 }
 .js .hero-art.is-visible .art-halo {
-  animation: vm-halo 1.6s cubic-bezier(0.16, 1, 0.3, 1) 1.5s both;
+  animation: vm-halo 2.4s cubic-bezier(0.16, 1, 0.3, 1) 2.25s both;
 }
 .js .hero-art.is-visible .vm-sweep {
-  animation: vm-sweep 12s cubic-bezier(0.45, 0, 0.25, 1) 3.2s infinite;
+  animation: vm-sweep 12s cubic-bezier(0.45, 0, 0.25, 1) 4.8s infinite;
 }
 .hero-art.is-paused .vm-sweep,
 .hero-art.is-paused .vm-dot {

@@ -222,7 +222,7 @@ The system is flat and tonally layered. Surfaces separate by a step in stone lig
 ### Named Rules
 **The Lamplight Rule.** Depth is light, not lift. To make an area feel important, warm it with an off-center radial glow (≤20% alpha) or raise its stone one step. Don't add a box-shadow.
 
-**The Motion-as-State Rule.** Elevation changes only on interaction: buttons rise 2px and cards rise 6px on hover, over 0.2–0.25s. Nothing floats at rest. The one authored exception is the hero's vértice mark (see Signature): an entrance where the two beams descend and meet, the vértice ignites and the halo opens (about 2s, once), then a slow lamplight sweep down the beams every 12s that pauses off screen, and on a fine pointer a lean of a few degrees toward the cursor. Under reduced motion the mark is simply there.
+**The Motion-as-State Rule.** Elevation changes only on interaction: buttons rise 2px and cards rise 6px on hover, over 0.2–0.25s. Nothing floats at rest. The one authored exception is the hero's vértice mark (see Signature): an entrance where the two beams descend and meet, the vértice ignites and the halo opens (about 3s, once), then a slow lamplight sweep down the beams every 12s that pauses off screen, and on a fine pointer a lean of a few degrees toward the cursor. Under reduced motion the mark is simply there.
 
 ## Shapes
 
