@@ -7,9 +7,9 @@ for (const width of [360, 390, 768, 1440]) {
     page.on('pageerror', (error) => errors.push(error.message));
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
-    await expect(page.locator('h1')).toContainText('Seus direitos.');
+    await expect(page.locator('h1')).toContainText('e o seu negócio');
     await expect(page.locator('.hero-art')).toHaveCSS('visibility', 'visible');
-    await expect(page.locator('.justice')).toBeVisible();
+    await expect(page.locator('.vertex-mark')).toBeVisible();
     await expect
       .poll(() => page.locator('.hero-art').evaluate((el) => Number(getComputedStyle(el).opacity)))
       .toBe(1);
@@ -92,7 +92,14 @@ test('card de área preenche o assunto no formulário', async ({ page }) => {
   await page.locator('.practice-card', { hasText: 'Família e Sucessões' }).click();
   await expect(page).toHaveURL(/#contato$/);
   await expect(page.getByLabel('Sobre qual assunto')).toHaveValue('Família e Sucessões');
-  await expect(page.getByLabel('Como podemos chamar você?')).toBeFocused();
+  await expect(page.locator('#contact-form')).toBeFocused();
+  await expect(page.getByLabel('Como podemos chamar você?')).not.toBeFocused();
+  await expect(page.getByRole('status')).toContainText('Assunto selecionado: Família e Sucessões');
+  await expect(
+    page
+      .locator('.practice-card', { hasText: 'Família e Sucessões' })
+      .getByText('Conversar sobre Família e Sucessões'),
+  ).toBeVisible();
 });
 
 for (const width of [390, 1440]) {
@@ -124,7 +131,10 @@ test('menu móvel devolve o foco, oferece contato e fecha ao alargar a tela', as
   await page.goto('/');
   const toggle = page.locator('.menu-toggle');
   await toggle.click();
-  await page.getByRole('navigation').getByRole('link', { name: 'Vamos conversar' }).focus();
+  await page
+    .getByRole('navigation')
+    .getByRole('link', { name: 'Conversar com o escritório' })
+    .focus();
   await page.keyboard.press('Escape');
   await expect(toggle).toBeFocused();
   await toggle.click();
@@ -132,7 +142,7 @@ test('menu móvel devolve o foco, oferece contato e fecha ao alargar a tela', as
   await page.setViewportSize({ width: 1024, height: 844 });
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
   await expect(
-    page.getByRole('navigation').getByRole('link', { name: 'Vamos conversar' }),
+    page.getByRole('navigation').getByRole('link', { name: 'Conversar com o escritório' }),
   ).toBeHidden();
 });
 
@@ -142,7 +152,7 @@ test('símbolos decorativos ficam fora dos nomes acessíveis', async ({ page }) 
     page.getByRole('button', { name: 'Continuar no WhatsApp', exact: true }),
   ).toBeVisible();
   await expect(
-    page.getByRole('link', { name: 'Converse com nossa equipe', exact: true }),
+    page.locator('.hero').getByRole('link', { name: 'Conversar com o escritório', exact: true }),
   ).toBeVisible();
   await expect(page.getByRole('link', { name: 'CONHEÇA O ESCRITÓRIO', exact: true })).toBeVisible();
 });
@@ -215,3 +225,45 @@ for (const width of [390, 1440]) {
     expect(errors).toEqual([]);
   });
 }
+
+test('formulário vazio mostra erros em português junto de cada campo', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__opened = [];
+    window.open = (url) => {
+      window.__opened.push(url);
+      return {};
+    };
+  });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Continuar no WhatsApp' }).click();
+  const name = page.getByLabel('Como podemos chamar você?');
+  await expect(name).toBeFocused();
+  await expect(name).toHaveAttribute('aria-invalid', 'true');
+  await expect(name).toHaveAccessibleDescription('Informe como podemos chamar você.');
+  await expect(page.getByLabel('Sobre qual assunto')).toHaveAccessibleDescription(
+    /Escolha um assunto/,
+  );
+  expect(await page.evaluate(() => window.__opened.length)).toBe(0);
+  await name.fill('Ana');
+  await expect(name).not.toHaveAttribute('aria-invalid');
+  await expect(page.locator('#name-error')).toBeHidden();
+  await expect(page.getByLabel('Uma breve descrição')).toHaveAccessibleDescription(
+    /Evite dados confidenciais/,
+  );
+});
+
+test('pop-up bloqueado transforma o link no botão principal', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.open = () => null;
+  });
+  await page.goto('/');
+  await page.getByLabel('Como podemos chamar você?').fill('Ana');
+  await page.getByLabel('Sobre qual assunto').selectOption('Direito Civil');
+  await page.getByRole('button', { name: 'Continuar no WhatsApp' }).click();
+  await expect(page.getByRole('link', { name: 'Abrir conversa no WhatsApp' })).toHaveClass(
+    /button/,
+  );
+  await expect(page.getByRole('button', { name: 'Continuar no WhatsApp' })).toHaveClass(
+    /button-outline/,
+  );
+});

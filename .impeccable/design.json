@@ -184,7 +184,7 @@
       {
         "name": "illustration-cast",
         "value": "drop-shadow(10px 20px 14px rgba(0,0,0,.6))",
-        "purpose": "Inside the scales SVG only; never on UI."
+        "purpose": "Inside the vértice mark SVG only; never on UI."
       },
       {
         "name": "lamplight-glow",

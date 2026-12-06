@@ -68,34 +68,85 @@ const contactForm = document.querySelector('#contact-form');
 if (contactForm) setupContactForm(contactForm);
 
 function setupContactForm(form) {
-  const areaSelect = document.querySelector('#area');
+  const nameInput = form.querySelector('#name');
+  const areaSelect = form.querySelector('#area');
+  const submitButton = form.querySelector('button[type="submit"]');
+  const status = form.querySelector('#form-status');
+  const fallback = form.querySelector('#whatsapp-fallback');
+  const fallbackLink = fallback.querySelector('a');
 
-  // A practice card carries its subject into the form, so the visitor doesn't pick it twice.
+  // The submit button ships disabled so a form sent before this script runs can't leak name and message into the URL.
+  submitButton.disabled = false;
+
+  // Errors sit under their own field, in Portuguese, instead of the browser's native bubbles (the form is novalidate).
+  const checks = [
+    {
+      field: nameInput,
+      valid: () => nameInput.value.trim() !== '',
+      message: 'Informe como podemos chamar você.',
+    },
+    {
+      field: areaSelect,
+      valid: () => areaSelect.value !== '',
+      message: 'Escolha um assunto, ou "Outro assunto".',
+    },
+  ];
+  function setError(field, message) {
+    const error = form.querySelector(`#${field.id}-error`);
+    error.textContent = message;
+    error.hidden = !message;
+    if (message) {
+      field.setAttribute('aria-invalid', 'true');
+      field.setAttribute('aria-describedby', error.id);
+    } else {
+      field.removeAttribute('aria-invalid');
+      field.removeAttribute('aria-describedby');
+    }
+  }
+  for (const { field, valid } of checks) {
+    const clear = () => {
+      if (valid()) setError(field, '');
+    };
+    field.addEventListener('input', clear);
+    field.addEventListener('change', clear);
+  }
+
+  // A practice card carries its subject into the form. It scrolls to the form and moves focus to the form itself,
+  // not to an input, so a phone doesn't pop the keyboard on someone who only tapped a card.
   document.querySelectorAll('.practice-card[data-area]').forEach((card) => {
     card.addEventListener('click', (event) => {
       event.preventDefault();
       areaSelect.value = card.dataset.area;
+      setError(areaSelect, '');
       history.pushState(null, '', '#contato');
-      document.querySelector('#contato').scrollIntoView();
-      document.querySelector('#name').focus({ preventScroll: true });
+      form.scrollIntoView({ block: 'start' });
+      form.focus({ preventScroll: true });
+      status.textContent = `Assunto selecionado: ${card.dataset.area}. Agora é só dizer como podemos chamar você.`;
     });
   });
-  const status = document.querySelector('#form-status');
-  const fallback = document.querySelector('#whatsapp-fallback');
-  const fallbackLink = fallback.querySelector('a');
-  // The submit button ships disabled so a form sent before this script runs can't leak name and message into the URL.
-  form.querySelector('button[type="submit"]').disabled = false;
+
+  function showFallback(blocked) {
+    fallback.hidden = !blocked;
+    // When the popup is blocked, the link becomes the one filled action in view and the button steps back.
+    submitButton.classList.toggle('button-outline', blocked);
+  }
+
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    const data = new FormData(form);
-    const name = data.get('name').trim();
-    if (!name) {
-      status.textContent = 'Informe seu nome para preparar a solicitação.';
-      document.querySelector('#name').focus();
+    let firstInvalid = null;
+    for (const { field, valid, message } of checks) {
+      const ok = valid();
+      setError(field, ok ? '' : message);
+      if (!ok && !firstInvalid) firstInvalid = field;
+    }
+    if (firstInvalid) {
+      status.textContent = '';
+      firstInvalid.focus();
       return;
     }
-    const details = data.get('message').trim();
-    const area = data.get('area');
+    const name = nameInput.value.trim();
+    const details = form.querySelector('#message').value.trim();
+    const area = areaSelect.value;
     const subject =
       area === 'outro'
         ? 'Gostaria de uma orientação jurídica.'
@@ -106,13 +157,13 @@ function setupContactForm(form) {
     const opened = window.open(url, '_blank');
     if (opened) {
       opened.opener = null;
-      fallback.hidden = true;
+      showFallback(false);
       status.textContent =
         'Abrimos o WhatsApp com a sua mensagem pronta. Revise e envie para falar com o escritório.';
     } else {
-      fallback.hidden = false;
+      showFallback(true);
       status.textContent =
-        'Não foi possível abrir o WhatsApp automaticamente. Use o link abaixo para continuar.';
+        'Não foi possível abrir o WhatsApp automaticamente. Use o botão abaixo para continuar.';
       fallbackLink.focus();
     }
   });

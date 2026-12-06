@@ -156,7 +156,7 @@ A single-accent palette: dark green-black stones layered by a few lightness step
 - **Stone Frame**: the frame behind the colonnade photograph in "O escritório".
 - **Warm Ivory**: headlines and primary text. Never pure white.
 - **Ivory Soft**: form labels and the pull quote.
-- **Ivory Dim**: navigation links and the values strip.
+- **Ivory Dim**: navigation links and the labels of the contact details.
 - **Sage Muted**: body paragraphs, descriptions, secondary copy.
 - **Sage Dim**: placeholders, footer fine print, card index numbers (≥4.5:1 on cards).
 - **Bronze Pale / Bronze Dim**: the header contact link and wordmark caption (pale), and the vertical hero caption (dim).
@@ -184,7 +184,7 @@ Every color above is a `:root` custom property in `styles.css`. Only glow, veil 
 - **Lead** (400, 17px, 1.7, max ~29em): the hero description (16px on mobile).
 - **Body** (400, 16px, 1.75, sage muted, max ~26–34em): section paragraphs. Form inputs also sit at 16px, which avoids iOS zoom.
 - **Body Compact** (400, 15px, 1.7): card descriptions, principle text, FAQ answers, section-heading asides.
-- **UI** (400, 14px): nav, labels, text links, assurance lines, values strip, footer tagline.
+- **UI** (400, 14px): nav, labels, text links, assurance lines, footer tagline.
 - **Note** (400, 13px, 1.6): form note, hero caption, card links, art caption, back-to-top.
 - **Label** (500, 12px, tabular numerals): index numbers on cards and principles.
 - **Caption** (400, 11px, tracking 0.14–0.18em, uppercase): purely decorative captions (scroll cue, vertical caption, visual tag, brand subline). Never essential information.
@@ -208,7 +208,7 @@ Breakpoints:
   - every grid becomes one column;
   - the nav collapses into a bordered toggle that drops a full-width panel;
   - the header CTA hides;
-  - the values strip becomes a 2×2 grid;
+  - the office photo becomes a 16:9 band without overlay text;
   - side padding becomes 24px.
 
 Anchor scrolling is smooth, with a 100px scroll padding (25px on mobile).
@@ -224,7 +224,7 @@ The system is flat and tonally layered. Surfaces separate by a step in stone lig
 
 ## Shapes
 
-Every UI corner is square: buttons, cards, inputs, panels and the mobile menu all use 0px. The only curves are the hero's concentric halo rings and the circles inside the scales illustration. Borders are one pixel: hairline at rest and bronze at roughly 47% alpha on hover or focus. A vertical 1px bronze rule anchors pull quotes.
+Every UI corner is square: buttons, cards, inputs, panels and the mobile menu all use 0px. The only curves are the hero's concentric halo rings and the meeting-point circles of the vértice mark illustration. Borders are one pixel: hairline at rest and bronze at roughly 47% alpha on hover or focus. A vertical 1px bronze rule anchors pull quotes.
 
 ## Components
 
@@ -261,8 +261,8 @@ Native `<details>` rows divided by hairlines, with the question at 12px. A bronz
 ### Principles List
 Rows divided by hairlines. A tiny bronze index ("01") sits left of a serif title and muted body.
 
-### Signature: Scales and Halo
-The hero's sculptural balance scale is drawn as inline SVG in a bronze gradient on a stone plinth. Behind it sit concentric hairline halo rings and a soft bronze radial glow, framed by a vertical tracked caption ("JUSTIÇA · ÉTICA · COMPROMISSO") and a numbered caption ("01 / …"). It fades in over 1.2s with a 4px blur and stays fully visible under reduced motion.
+### Signature: Vértice and Halo
+The hero's mark (`.vertex-mark`) is drawn from the wordmark, not from legal clip art. Two tapered bronze beams descend and meet at a single point, the *vértice*: the visitor's question and the office's answer meet there. A thin bronze stroke runs parallel to the right beam, echoing the hairline across the logo's V. A small lit dot and a hairline ring mark the meeting point, and faint guide lines continue past it to a horizon hairline. Behind it sit concentric hairline halo rings and a soft bronze radial glow. There are no captions around it. It fades in over 1.2s with a 4px blur and stays fully visible under reduced motion. Do not bring back scales of justice, gavels or columns as the signature: they belong to every competitor.
 
 ## Do's and Don'ts
 
