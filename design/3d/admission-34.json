@@ -1,0 +1,14 @@
+{
+  "admitted": true,
+  "reasons": [],
+  "provenance": {
+    "viewpoint": "three-quarter",
+    "sourcePath": "design/imagens-originais/vertice-tres-quartos.jpg",
+    "width": 1024,
+    "height": 1024,
+    "foregroundCoverage": 0.1138,
+    "largestComponentFraction": 0.9857,
+    "pHash": 13596296509256640672,
+    "duplicateOfHash": null
+  }
+}

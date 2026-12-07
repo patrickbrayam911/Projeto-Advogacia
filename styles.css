@@ -1251,7 +1251,8 @@ footer {
     width: 100%;
     justify-self: center;
   }
-  .vertex-mark {
+  .vertex-mark,
+  .hero-canvas {
     width: 105%;
     left: -2%;
     height: 116%;
@@ -1379,6 +1380,25 @@ footer {
   opacity: 1;
   filter: none;
   transform: none;
+}
+
+/* ── Escultura 3D do hero (hero-3d.js) ──
+   Ocupa a mesma caixa da marca SVG. Enquanto o three.js carrega, a marca SVG fica escondida; se o 3D falhar, ela volta. */
+.hero-canvas {
+  position: absolute;
+  width: 115%;
+  height: 120%;
+  left: -7%;
+  top: -12%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hero-art.has-3d .vertex-mark {
+  opacity: 0;
+}
+.hero-art.is-3d-ready .hero-canvas {
+  opacity: 1;
 }
 
 /* ── Marca vértice: o momento de entrada do hero ──

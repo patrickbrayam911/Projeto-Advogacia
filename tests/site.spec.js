@@ -380,3 +380,28 @@ test('marca do hero anima a entrada e fica parada com movimento reduzido', async
   await page.mouse.move(1100, 350);
   await expect(page.locator('.hero-art')).not.toHaveClass(/is-tilting/);
 });
+
+test('escultura 3D substitui a marca SVG e some com movimento reduzido', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.setViewportSize({ width: 1440, height: 900 });
+
+  // Sem GPU (o Chromium headless renderiza por software), o 3D não carrega e a marca SVG fica.
+  await page.goto('/');
+  await expect(page.locator('.hero-art')).toHaveClass(/is-visible/);
+  await expect(page.locator('.hero-canvas')).toHaveCount(0);
+  await expect(page.locator('.vertex-mark')).toHaveCSS('opacity', '1');
+
+  // ?hero3d força o carregamento: a escultura monta e a marca SVG sai de cena.
+  await page.goto('/?hero3d');
+  await expect(page.locator('.hero-art')).toHaveClass(/is-3d-ready/, { timeout: 30000 });
+  await expect(page.locator('.hero-canvas')).toHaveCount(1);
+  await expect(page.locator('.vertex-mark')).toHaveCSS('opacity', '0');
+  expect(errors).toEqual([]);
+
+  // Movimento reduzido: nada de 3D.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await expect(page.locator('.hero-canvas')).toHaveCount(0);
+  await expect(page.locator('.vertex-mark')).toHaveCSS('opacity', '1');
+});

@@ -8,3 +8,4 @@ test-results/
 playwright-report/
 package-lock.json
 *.md
+.img2threejs/

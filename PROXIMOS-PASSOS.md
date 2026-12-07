@@ -1,6 +1,6 @@
 # Estado do projeto e próximos passos
 
-Atualizado em 05/12/2026. Este arquivo serve de passagem entre sessões. Arquitetura, comandos e regras técnicas estão no `CLAUDE.md`; o sistema visual está no `DESIGN.md`; o contexto de produto, no `PRODUCT.md`.
+Atualizado em 06/12/2026. Este arquivo serve de passagem entre sessões. Arquitetura, comandos e regras técnicas estão no `CLAUDE.md`; o sistema visual está no `DESIGN.md`; o contexto de produto, no `PRODUCT.md`.
 
 ## Onde paramos
 
@@ -9,7 +9,14 @@ Atualizado em 05/12/2026. Este arquivo serve de passagem entre sessões. Arquite
 - O histórico foi reescrito para tirar as imagens originais do git. A branch `backup/antes-reescrita` guarda o estado anterior e pode ser apagada depois da aprovação.
 - A pasta `.claude/` (a skill Impeccable) fica fora do git de propósito. Pergunte antes de versioná-la.
 
-## O que foi feito nesta rodada
+## Rodada de 06/12/2026: escultura 3D no hero (ainda não commitada)
+
+- A marca vértice virou uma **escultura de bronze em three.js** (`hero-3d.js`), reconstruída com a skill img2threejs a partir de duas fotos geradas no Leonardo.ai (`prompt.md`, seção 9). A especificação está em `design/3d/object-sculpt-spec.json`; o preview de revisão fica em http://localhost:5173/design/3d/preview.html.
+- **Aproximação aceita** pelo usuário: o contorno coincide 66% com a foto (a skill pede 85%) e o pipeline parou no limite de correções da primeira passada. As medidas vêm de linhas da foto recortada.
+- O three.js (cerca de 145 kB gzip) só carrega depois da página, com GPU de verdade, sem movimento reduzido e sem economia de dados. Fora disso, ou se falhar, fica a marca SVG animada. `?hero3d` força o 3D (usado nos testes, porque o Chromium headless não tem GPU).
+- 32 testes passam, incluindo um novo para o 3D. Falta revisar no navegador antes do commit.
+
+## O que foi feito na rodada anterior
 
 1. **Bloco A: acessibilidade e textos.** Rótulos, foco, link para pular o menu, estado sem JavaScript (o botão de envio nasce desabilitado) e varredura axe (WCAG 2.2 AA) em 390 e 1440px.
 2. **Bloco B: base do projeto.** CSS formatado com Prettier, originais fora do git, README em português e CI no GitHub Actions (formatação, build e testes).

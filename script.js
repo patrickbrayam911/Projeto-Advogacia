@@ -285,3 +285,34 @@ if (heroArt) {
     heroArt.style.setProperty('--py', '0');
   });
 }
+
+// Hero sculpture in 3D: three.js (~145 kB gzip) loads after the page, only with a real GPU and without reduced motion or
+// data saver. Software renderers (SwiftShader, llvmpipe) are turned away: there WebGL would stall the page.
+// ?hero3d forces it (reviews and tests on machines without a GPU). Until it is ready, or if it fails, the SVG mark stays.
+const hasHardwareWebGL = () => {
+  const gl = document.createElement('canvas').getContext('webgl2', {
+    failIfMajorPerformanceCaveat: true,
+  });
+  if (!gl) return false;
+  const info = gl.getExtension('WEBGL_debug_renderer_info');
+  const renderer = info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : '';
+  gl.getExtension('WEBGL_lose_context')?.loseContext();
+  return !/swiftshader|llvmpipe|softpipe|software/i.test(renderer);
+};
+if (heroArt) {
+  const forced = new URLSearchParams(location.search).has('hero3d');
+  const wants3d =
+    forced ||
+    (window.matchMedia('(prefers-reduced-motion: no-preference)').matches &&
+      !navigator.connection?.saveData &&
+      hasHardwareWebGL());
+  if (wants3d) {
+    heroArt.classList.add('has-3d');
+    const load = () =>
+      import('./hero-3d.js')
+        .then(({ mountHeroSculpture }) => mountHeroSculpture(heroArt))
+        .catch(() => heroArt.classList.remove('has-3d', 'is-3d-ready'));
+    if (document.readyState === 'complete') load();
+    else window.addEventListener('load', load, { once: true });
+  }
+}

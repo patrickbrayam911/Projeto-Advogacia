@@ -1,0 +1,12 @@
+import { chromium } from 'playwright';
+const [, , out, width = '1440', height = '900', wait = '3800'] = process.argv;
+const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader'] });
+const page = await browser.newPage({ viewport: { width: +width, height: +height } });
+const errors = [];
+page.on('pageerror', (e) => errors.push(e.message));
+page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+await page.goto('http://localhost:5173/');
+await page.waitForTimeout(+wait);
+await page.screenshot({ path: out });
+console.log('classes:', await page.locator('.hero-art').getAttribute('class'), 'errors:', errors);
+await browser.close();

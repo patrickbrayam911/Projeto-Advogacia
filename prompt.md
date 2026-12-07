@@ -15,6 +15,7 @@ Todas as imagens necessárias já foram geradas e estão no site, em `public/ima
 | 7 | Porta entreaberta ("O escritório") | ✅ No site (`escritorio-porta.webp`) |
 | 8 | Sala de conversa com água ("Como atuamos") | ✅ No site (`essencia-sala-agua.webp`, recortada em 16:9) |
 | 5 | Textura de fundo (contato) | ✅ No site, desfocada e bem apagada. Refazer só se quiser uma versão sem rejuntes |
+| 9 | Marca vértice em bronze (referência para o 3D, não vai ao site) | ✅ Gerada (`design/imagens-originais/vertice-frente.jpg` e `vertice-tres-quartos.jpg`) |
 | 6 | Imagem de compartilhamento | ✅ Pronta (`og-vertice.jpg`, 1200×630, nome e slogan aplicados com as fontes do site) |
 
 Os prompts ficam como referência, para refazer ou criar variações.
@@ -125,6 +126,29 @@ Quiet still life on a dark walnut desk: a single brass desk lamp switched on, ca
 ```
 A calm consultation corner in a dark wood-paneled study: two worn brown leather armchairs facing each other, a small round dark walnut side table between them holding a glass water carafe, two plain water glasses and a closed notebook, a floor lamp with a warm fabric shade switched on, soft daylight through a sheer curtain on the left, deep green-black walls (#111310), low-key editorial interior photography, soft film grain, no people, no text, no wine, no alcohol, no logos
 ```
+
+---
+
+## 9. Marca vértice em bronze (referência para o 3D do topo)
+
+**Onde entra:** esta foto **não vai para o site**. Ela serve de referência para o img2threejs reconstruir a marca vértice como objeto 3D em código, no topo da página. Por isso as regras aqui são outras: fundo neutro, objeto inteiro e bem recortado, sem clima de cena.
+**Dimensões:** 1024×1024 (quadrado), objeto ocupando cerca de 70% da altura.
+**Referência de imagem:** `design/referencias/vertice-referencia.png` como **Content Reference** (força média a alta), para o modelo manter a forma exata: duas lâminas retas e chanfradas, de topo reto, que se encontram num vértice embaixo, com a lâmina direita na frente da esquerda e uma pequena esfera polida no ponto de encontro.
+**Gere as duas vistas.** A reconstrução fica bem melhor com a frontal **e** a de três quartos.
+
+Vista frontal:
+
+```
+Studio product photograph of a small freestanding sculpture: a tall letter V made of two thin, flat, straight bars of aged brushed bronze, each bar about 1 cm thick with crisp beveled edges and square-cut flat tops, the two bars meeting at a sharp point at the bottom where the right bar passes slightly in front of the left one, a small polished bronze sphere set exactly at the meeting point, the sculpture standing on its point on a thin dark stone disc base. Straight-on frontal view, camera at the height of the sculpture's center, orthographic feel, the whole object fully visible and centered with even margins. Plain seamless medium warm-gray studio backdrop (#5a5c55), soft large key light from the upper left, gentle rim light from the right to separate the silhouette, soft contact shadow. Satin metallic finish with subtle brushed grain, no patina spots. Sharp focus everywhere, neutral color, no props, no text, no letters engraved, no logo, no people, no hands, no reflections of a room.
+```
+
+Vista de três quartos (mesmo objeto, gire uns 35°):
+
+```
+Same studio product photograph of the bronze V sculpture, now seen from a three-quarter angle, rotated about 35 degrees to the right, camera slightly above center, revealing the thickness of both bars, their beveled edges, the flat square-cut tops and how the right bar crosses in front of the left one at the bottom point, small polished bronze sphere at the vertex, thin dark stone disc base. Whole object fully visible and centered. Plain seamless medium warm-gray studio backdrop (#5a5c55), soft key light from the upper left, rim light from the right, soft contact shadow. Satin aged brushed bronze, sharp focus, no props, no text, no logo, no people.
+```
+
+Salve as duas em `design/imagens-originais/` como `vertice-frente.jpg` e `vertice-tres-quartos.jpg`.
 
 ---
 

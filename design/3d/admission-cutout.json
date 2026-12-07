@@ -1,0 +1,14 @@
+{
+  "admitted": true,
+  "reasons": [],
+  "provenance": {
+    "viewpoint": "front",
+    "sourcePath": "design/3d/reference-front-cutout.png",
+    "width": 1024,
+    "height": 1024,
+    "foregroundCoverage": 0.0938,
+    "largestComponentFraction": 1.0,
+    "pHash": 17991786926735157416,
+    "duplicateOfHash": null
+  }
+}
