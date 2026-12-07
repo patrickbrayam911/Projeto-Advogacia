@@ -1,0 +1,14 @@
+{
+  "admitted": true,
+  "reasons": [],
+  "provenance": {
+    "viewpoint": "front",
+    "sourcePath": "design/imagens-originais/vertice-frente.jpg",
+    "width": 1024,
+    "height": 1024,
+    "foregroundCoverage": 0.0789,
+    "largestComponentFraction": 1.0,
+    "pHash": 17991786926735157416,
+    "duplicateOfHash": null
+  }
+}

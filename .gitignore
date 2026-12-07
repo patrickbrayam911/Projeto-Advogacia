@@ -30,3 +30,16 @@ Thumbs.db
 
 # Imagem de referência, não utilizada pelo site
 /Advogacia.jpeg
+
+# Originais das imagens (Leonardo.ai): ficam só na máquina local
+/design/imagens-originais/
+
+# Estado local da skill img2threejs
+.img2threejs/
+
+# Reconstrução 3D (img2threejs): evidências pesadas, regeráveis a partir de design/imagens-originais/
+/design/3d/material-evidence/
+/design/3d/renders/
+/design/3d/detail-inventory/
+/design/3d/crops/
+/design/3d/reference-front-cutout.png
